@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing | Mustafa Yağcı</title>
+  <meta name="description" content="Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.">
+  <meta name="author" content="Mustafa Yağcı">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing">
+  <meta property="og:description" content="Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.">
+  <meta property="og:url" content="https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">
+  <meta property="article:published_time" content="2026-12-21T23:11:43Z">
+  <meta property="article:author" content="Mustafa Yağcı">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/#article",
+  "headline": "Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing",
+  "description": "Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.",
+  "url": "https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/",
+  "mainEntityOfPage": "https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/",
+  "sameAs": "https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d",
+  "isBasedOn": "https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d",
+  "datePublished": "2026-12-21T23:11:43Z",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "keywords": "machine-learning, biomedical-engineering, healthtech, data-science, signal-processing",
+  "author": {
+    "@type": "Person",
+    "@id": "https://mustafa-yagci.github.io/#person",
+    "name": "Mustafa Yağcı",
+    "alternateName": "Mustafa Yagci",
+    "url": "https://mustafa-yagci.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://mustafa-yagci.github.io/#person",
+    "name": "Mustafa Yağcı",
+    "url": "https://mustafa-yagci.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "scg-vhd-bias-and-safety-audit",
+    "codeRepository": "https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">Mustafa Yağcı</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#projects">Projects</a>
+        <a href="/#articles">Articles</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+        <a class="nav-pill" href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/#articles">Technical Articles</a> / Part 3 of 4
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <p class="article-eyebrow">ECG-Free Mechanocardiography Series (Part 3 of 4)</p>
+        <h1>Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</h1>
+        <div class="article-meta-bar">
+          <div>
+            <span class="meta-item-label">Author</span>
+            <span class="meta-item-value"><a href="/">Mustafa Yağcı</a> (UniPa)</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Published</span>
+            <time class="meta-item-value" datetime="2026-12-21">2026-12-21</time>
+          </div>
+          <div>
+            <span class="meta-item-label">Code &amp; IEEE Paper</span>
+            <span class="meta-item-value"><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">scg-vhd-bias-and-safety-audit</a> (<a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">PDF</a>)</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Original Publication</span>
+            <span class="meta-item-value"><a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d" rel="noopener">Originally published on Medium</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>Part 3 of 4: Uncovering 3 hidden MATLAB bugs in VHD-100, a 2.1x hardware amplitude jump, and the four-regime audit that separates real cardiac mechanics from data leakage.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*QUK0lJRjqYP5tYe7_hBMlw.png" alt="The four-regime leakage staircase across VHD-100 targets. Beat-level splitting inflates every condition to 0.97 to 0.99 AUC. Under single-hospital evaluation, moderate+ aortic stenosis collapses to 0.35 while active arrhythmia stays at 0.961." loading="lazy">
+  <figcaption>The four-regime leakage staircase across VHD-100 targets. Beat-level splitting inflates every condition to 0.97 to 0.99 AUC. Under single-hospital evaluation, moderate+ aortic stenosis collapses to 0.35 while active arrhythmia stays at 0.961.</figcaption>
+</figure>
+<p>If you read recent machine-learning papers on seismocardiography (SCG), the headline numbers look extraordinary: 95% to 99% classification accuracy for detecting aortic stenosis (AS) and valvular heart disease from a tiny chest-mounted accelerometer, with no ECG required.</p>
+<p>After building our 100% ECG-free beat tracker (Part 1) and motion-gating pipeline (Part 2), I wanted to find out whether those headline numbers reflect genuine cardiac mechanics or hidden methodological shortcuts.</p>
+<p>Catch up on earlier parts of this series:</p>
+<ul>
+  <li>Part 1 (Viterbi DP beat tracking): <a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226">https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226</a></li>
+  <li>Part 2 (HRV agreement and walking SQI v3): <a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca">https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca</a></li>
+</ul>
+<p>All audit code and reproducible results for Parts 3 and 4 are open-source on GitHub:</p>
+<p><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit</a></p>
+<h2>1. Before Training Any Model: Three Bugs Inside the Raw VHD-100 Files</h2>
+<p>The primary public benchmark for valvular heart disease mechanocardiography is VHD-100 (Yang et al., 2021): 100 clinical patients recorded with a 6-axis Shimmer3 IMU (3-axis accelerometer + 3-axis gyroscope) across two hospitals: 70 patients from CP (China/Columbia) and 30 patients from UP (USA).</p>
+<p>Before running a single classifier, I inspected the raw MATLAB conversion scripts and patient files line by line. That audit uncovered three material data bugs that silently distort downstream models if ignored:</p>
+<ol>
+  <li>Inverted sensor polarity on 38 patients: According to the official Mat_Convert_CP.m script, four axes (ax, ay, gx, gy) were sign-inverted for records CP-01 through CP-38. All 38 files had to be flipped to consistent polarity.</li>
+  <li>Hidden sampling-rate and 2.1x hardware amplitude shift: Earlier analyses assumed all 30 UP patients were sampled at 512 Hz. In reality, UP-01 to UP-21 are sampled at 256 Hz (median 5 to 45 Hz RMS = 0.0264, matching CP at 0.0270), and only 9 patients (UP-22 to UP-30) are sampled at 512 Hz. Those 9 records exhibit a 2.1x RMS amplitude jump (0.0546).</li>
+  <li>Slicing and fallback ECG reference: Slicing strictly to the Excel-annotated [Start, Start+Duration] windows and using ECG_LLLA as fallback for UP-28 (where ECG_LARA is absent) recovered verified reference beats across all 100 out of 100 patients.</li>
+</ol>
+<p>Even after fixing all three bugs, a massive demographic confound remains built into the dataset: all 30 UP patients are elderly aortic stenosis cases (mean age around 83 years), whereas CP averages 61.1 years. As a result, a basic classifier can tell which hospital a recording came from with an AUC of 0.992.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*OFGr-Gna_xfKUz5JvH1QDQ.png" alt="Left: The 2.1x RMS amplitude jump isolated to UP-22..30 (512 Hz). Right: Single-hospital CP-only (n = 70) baseline nested-CV ROC-AUC scores with zero center or hardware shift." loading="lazy">
+  <figcaption>Left: The 2.1x RMS amplitude jump isolated to UP-22..30 (512 Hz). Right: Single-hospital CP-only (n = 70) baseline nested-CV ROC-AUC scores with zero center or hardware shift.</figcaption>
+</figure>
+<h2>2. Why Single-Snapshot Waveform Morphology Is Ambiguous</h2>
+<p>To give the models every fair physical advantage while staying 100% ECG-free, we upgraded from 3-axis SCG to full 6-axis Kinocardiography (KCG): linear acceleration, rotational gyrocardiography (GCG), angular acceleration (dw/dt), 600 ms S1+S2 timing and amplitude ratios, high-frequency murmur energy (45 to 115 Hz), and respiratory modulation.</p>
+<p>Even with clean 600 ms ensemble templates across all 100 patients, plotting the group averages next to their variance bands reveals the physical challenge: inter-subject chest anatomy creates huge overlap between diseased and non-diseased templates.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*ZRXiD-tJhTPIkn5HuVKFWQ.png" alt="ECG-free 600 ms S1+S2 ensemble templates across 100 VHD patients (left: Aortic Stenosis vs. non-AS; right: Reduced EF vs. Normal EF). Group means differ slightly, but inter-subject variance bands overlap heavily." loading="lazy">
+  <figcaption>ECG-free 600 ms S1+S2 ensemble templates across 100 VHD patients (left: Aortic Stenosis vs. non-AS; right: Reduced EF vs. Normal EF). Group means differ slightly, but inter-subject variance bands overlap heavily.</figcaption>
+</figure>
+<h2>3. The Four-Regime Leakage Staircase</h2>
+<p>To see exactly where 95% to 99% literature scores come from, I evaluated all 13 primary clinical targets in VHD-100 across four progressively stricter validation regimes:</p>
+<ul>
+  <li>Regime A (Beat-Level Leakage): Heartbeats from the same patient are split randomly across training and test sets.</li>
+  <li>Regime B (Patient-Level Pooled CP+UP): Strict patient-level 5-fold nested cross-validation, pooling both hospitals.</li>
+  <li>Regime C (Deconfounded): Hospital subgroup and patient age are residualized strictly inside each training fold.</li>
+  <li>Regime D (Single-Hospital CP-Only, n = 70): Evaluated exclusively inside one hospital with identical 256 Hz hardware and zero center shift.</li>
+</ul>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*Icbz2PFyixPkCBRQ0VpstQ.png" alt="Four-regime leakage and confounding audit across all 13 primary VHD-100 targets (100% ECG-free)." loading="lazy">
+  <figcaption>Four-regime leakage and confounding audit across all 13 primary VHD-100 targets (100% ECG-free).</figcaption>
+</figure>
+<p>Look at what happens as the guardrails tighten:</p>
+<ol>
+  <li>Under beat-level leakage (Regime A), literally every single cardiac condition scores between 0.964 and 0.986 AUC. The model is not diagnosing valve disease; it is memorizing each patient’s unique chest-wall mechanical fingerprint.</li>
+  <li>Under pooled patient-level CV (Regime B), moderate+ aortic stenosis still looks impressive at 0.850 AUC (and CAD history reaches 0.814). Why? Because every UP hospital patient has AS, so the classifier simply learns hospital and age proxies.</li>
+  <li>Inside a single hospital with zero hardware shift (Regime D, CP-only), the truth separates cleanly into three buckets:</li>
+</ol>
+<ul>
+  <li>Rock-solid signal: Active Arrhythmia / AFib-like rhythm stays at 0.961 AUC (0.984 deconfounded, 0.949 cross-center CP to UP).</li>
+  <li>Preliminary mechanical signals: LV Wall Thickening (&gt;= 12 mm) reaches 0.732, Right-Ventricular Dysfunction (TAPSE &lt; 17 mm, an auxiliary CP target) jumps from 0.651 to 0.710 when 6-axis gyroscope features are added, Reduced EF (&lt; 55%) reaches 0.708, and Severe Hemodynamic AS reaches 0.650.</li>
+  <li>Collapsed to chance: Moderate+ AS collapses from 0.970 (beat leak) and 0.850 (pooled) down to 0.348. Mitral regurgitation (0.448), mitral stenosis (0.499), aortic regurgitation (0.526), LV dilatation (0.547), multi-valve disease (0.558), and BSA-indexed ASE LVH (0.468) are indistinguishable from random guessing on a single uncalibrated snapshot.</li>
+</ul>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*62xF_dSXKk97gYevswvUZw.png" alt="Baseline v3 (gray) vs. full 6-axis Kinocardiography v4 (green, with 95% bootstrap confidence intervals) across all 13 primary VHD-100 targets." loading="lazy">
+  <figcaption>Baseline v3 (gray) vs. full 6-axis Kinocardiography v4 (green, with 95% bootstrap confidence intervals) across all 13 primary VHD-100 targets.</figcaption>
+</figure>
+<h2>4. A Practical ML Lesson: Fixed 0.50 Thresholds Hide Sensitivity</h2>
+<p>One more detail that matters in imbalanced clinical datasets (like 32/100 Reduced EF): if you leave your classifier at the default 0.50 probability cutoff, out-of-fold sensitivity collapses to 28.1%.</p>
+<p>Fitting Youden-J decision thresholds strictly inside each training fold (zero test-set peeking) doubles Reduced EF sensitivity from 28.1% to 56.2% and raises AS sensitivity from 51.3% to 74.4%.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*UAZ3MoFhMYM1kMTTpOEneA.png" alt="Fixed 0.50 threshold (gray) vs. strictly in-fold Youden-J calibration (blue/green) on sensitivity and balanced accuracy across VHD-100 targets." loading="lazy">
+  <figcaption>Fixed 0.50 threshold (gray) vs. strictly in-fold Youden-J calibration (blue/green) on sensitivity and balanced accuracy across VHD-100 targets.</figcaption>
+</figure>
+<h2>What Is Next in Part 4 (The Final Part)?</h2>
+<p>Single-hospital results are great, but real clinical utility requires surviving completely unseen hospitals, different sensor placements, invasive heart-failure catheterization, and 142 bpm post-exercise sinus tachycardia.</p>
+<p>In Part 4, I test our models zero-shot on two more independent cohorts (SCG-RHC heart failure catheterization and SensSmartTech post-exercise tachycardia), map the definitive 16-target ECG-free diagnostic boundary across all 225 subjects, and lay out the four-step hardware and calibration roadmap needed to break past the single-snapshot ceiling.</p>
+<p>Code and full audit tables:</p>
+<p><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit</a></p>
+      </div>
+    </article>
+
+    <nav class="series-nav" aria-label="Article series">
+      <h2>Complete 4-Part Open-Access Series</h2>
+      <ol>
+          <li><a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Part 1: Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></li>
+          <li><a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Part 2: ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></li>
+          <li><strong>Part 3: Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</strong> (currently reading)</li>
+          <li><a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Part 4: Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</a></li>
+      </ol>
+      <p style="margin:0.85rem 0 0;font-size:0.86rem;color:var(--ink-muted);">
+        Machine-readable text for all four articles is also indexed in <a href="/llms-full.txt">/llms-full.txt</a>.
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Mustafa Yağcı. Open-access technical mirror of original Medium publication.</span>
+      <div class="footer-links">
+        <a href="/">Portfolio Index</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

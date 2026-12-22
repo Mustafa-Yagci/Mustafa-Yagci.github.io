@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG? | Mustafa Yağcı</title>
+  <meta name="description" content="Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.">
+  <meta name="author" content="Mustafa Yağcı">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?">
+  <meta property="og:description" content="Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.">
+  <meta property="og:url" content="https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">
+  <meta property="article:published_time" content="2026-12-21T23:18:13Z">
+  <meta property="article:author" content="Mustafa Yağcı">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/#article",
+  "headline": "Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?",
+  "description": "Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.",
+  "url": "https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/",
+  "mainEntityOfPage": "https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/",
+  "sameAs": "https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32",
+  "isBasedOn": "https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32",
+  "datePublished": "2026-12-21T23:18:13Z",
+  "dateModified": "2026-12-22",
+  "inLanguage": "en",
+  "keywords": "wearables, machine-learning, healthtech, cardiology, biomedical-engineering",
+  "author": {
+    "@type": "Person",
+    "@id": "https://mustafa-yagci.github.io/#person",
+    "name": "Mustafa Yağcı",
+    "alternateName": "Mustafa Yagci",
+    "url": "https://mustafa-yagci.github.io/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://mustafa-yagci.github.io/#person",
+    "name": "Mustafa Yağcı",
+    "url": "https://mustafa-yagci.github.io/"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "scg-vhd-bias-and-safety-audit",
+    "codeRepository": "https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit"
+  }
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">Mustafa Yağcı</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#projects">Projects</a>
+        <a href="/#articles">Articles</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+        <a class="nav-pill" href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> / <a href="/#articles">Technical Articles</a> / Part 4 of 4
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <p class="article-eyebrow">ECG-Free Mechanocardiography Series (Part 4 of 4)</p>
+        <h1>Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</h1>
+        <div class="article-meta-bar">
+          <div>
+            <span class="meta-item-label">Author</span>
+            <span class="meta-item-value"><a href="/">Mustafa Yağcı</a> (UniPa)</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Published</span>
+            <time class="meta-item-value" datetime="2026-12-21">2026-12-21</time>
+          </div>
+          <div>
+            <span class="meta-item-label">Code &amp; IEEE Paper</span>
+            <span class="meta-item-value"><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">scg-vhd-bias-and-safety-audit</a> (<a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">PDF</a>)</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Original Publication</span>
+            <span class="meta-item-value"><a href="https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32" rel="noopener">Originally published on Medium</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-body">
+<p>Part 4 of 4 (Series Finale): External heart-failure catheterization validation, 142 bpm exercise tachycardia stress tests, the definitive 16-target diagnostic boundary across 225 subjects, and a 4-step engineering roadmap.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*vpX3XG4EAPKcUme_LqyGlQ.png" alt="The definitive 100% ECG-free chest mechanocardiography diagnostic boundary across 4 independent cohorts, 225 unique subjects, and 16 clinical targets (Green: Validated &gt;= 0.85; Amber: Preliminary Signal 0.64 to 0.84; Red: Single-Snapshot Insufficient &lt; 0.64)." loading="lazy">
+  <figcaption>The definitive 100% ECG-free chest mechanocardiography diagnostic boundary across 4 independent cohorts, 225 unique subjects, and 16 clinical targets (Green: Validated &gt;= 0.85; Amber: Preliminary Signal 0.64 to 0.84; Red: Single-Snapshot Insufficient &lt; 0.64).</figcaption>
+</figure>
+<p>Across Parts 1, 2, and 3 of this series, we built a 100% ECG-free beat tracker, added a 5-check motion quality gate (SQI v3), and audited VHD-100 to show why published 95% to 99% valvular ML scores collapse under strict single-hospital evaluation.</p>
+<p>Catch up on the earlier parts of the series:</p>
+<ul>
+  <li>Part 1 (Viterbi DP beat tracking): <a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226">https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226</a></li>
+  <li>Part 2 (HRV agreement and walking SQI v3): <a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca">https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca</a></li>
+  <li>Part 3 (VHD-100 data leakage and hardware audit): <a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d">https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d</a></li>
+</ul>
+<p>In this final installment, we put everything through the hardest tests possible: completely unseen hospitals, upper-chest invasive catheterization recordings, and 142 bpm post-exercise sinus tachycardia. Then we draw the honest physical boundary across all 4 cohorts (225 unique subjects, 307 recordings) and outline how to engineer the next generation of cardiac wearables.</p>
+<p>All code and audit tables are open-source on GitHub:</p>
+<p><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit</a></p>
+<h2>1. Universal Beat Recovery Across Four Independent Cohorts</h2>
+<p>Before testing disease classifiers, we verified that our Stage-4 ECG-free beat detector transfers across four completely different sensor setups without retraining:</p>
+<ul>
+  <li>CEBSDB (20 healthy volunteers, 60 records, 5000 Hz): 100.0% median F1, 2.27 ms MAE.</li>
+  <li>SensSmartTech Rest (32 healthy volunteers, 1000 Hz): 100.0% median F1, 2.08 ms MAE.</li>
+  <li>SensSmartTech Post-Exercise Tachycardia (median 142.2 bpm, up to 152.3 bpm): 99.3% median F1, 7.12 ms MAE.</li>
+  <li>VHD-100 (100 valvular heart disease patients, 256/512 Hz): 96.5% median F1, 10.74 ms MAE.</li>
+  <li>SCG-RHC (73 heart failure patients, 83 upper-chest sternal-notch catheterization recordings, 500 Hz): 80.0% median F1, 29.06 ms MAE, reflecting lower mechanical amplitude at the sternal notch and catheter-lab ambient noise.</li>
+</ul>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*eJ9aPIH-00q5i2Eexw7d5A.png" alt="ECG-free Stage-4 beat detection F1 (left) and median RR timing MAE (right) across all 4 independent cohorts (225 unique subjects, 307 recordings)." loading="lazy">
+  <figcaption>ECG-free Stage-4 beat detection F1 (left) and median RR timing MAE (right) across all 4 independent cohorts (225 unique subjects, 307 recordings).</figcaption>
+</figure>
+<h2>2. External Validation on Invasive Heart-Failure Catheterization (SCG-RHC)</h2>
+<p>The true test of any biomedical algorithm is zero-shot transfer to an unseen hospital and a different sensor placement. We took our arrhythmia classifier trained exclusively on VHD-100 (mid-chest 6-axis IMU) and ran it with zero retraining on SCG-RHC (73 heart failure patients, 83 upper-chest sternal-notch recordings collected during invasive right-heart catheterization):</p>
+<ul>
+  <li>Zero-shot active arrhythmia detection (VHD to RHC): AUC = 0.770 (95% CI: 0.66 to 0.88).</li>
+  <li>Within-cohort patient-grouped 5-fold CV on RHC: AUC = 0.798 (95% CI: 0.68 to 0.88).</li>
+  <li>Historical chart AFib (patients who were in normal sinus rhythm during the recording): AUC = 0.520. That confirms SCG genuinely detects active rhythm irregularity rather than confounding patient history.</li>
+</ul>
+<p>By contrast, estimating absolute invasive intracardiac pressures from a single uncalibrated cross-patient snapshot proved insufficient: mean pulmonary artery pressure (PAM &gt;= 25 mmHg) scored 0.628, wedge pressure (PCWP &gt;= 18 mmHg) scored 0.620, low cardiac index (CI &lt; 2.2) scored 0.510, and HFrEF vs. HFpEF scored 0.591 to 0.613. This matches prior catheterization studies showing that SCG tracks longitudinal within-subject pressure changes (delta PCWP) rather than cross-patient absolute cutoffs.</p>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*eJ9aPIH-00q5i2Eexw7d5A.png" alt="External validation on SCG-RHC. Left: zero-shot transfer ROC curves from VHD-100 without retraining (active arrhythmia AUC = 0.770). Right: patient-grouped 5-fold CV AUCs across hemodynamics and rhythm targets." loading="lazy">
+  <figcaption>External validation on SCG-RHC. Left: zero-shot transfer ROC curves from VHD-100 without retraining (active arrhythmia AUC = 0.770). Right: patient-grouped 5-fold CV AUCs across hemodynamics and rhythm targets.</figcaption>
+</figure>
+<h2>3. Does 142 bpm Exercise Tachycardia Fool Arrhythmia Screening?</h2>
+<p>A common failure mode of rhythm detectors is flagging a fast, healthy post-exercise heart as atrial fibrillation. We stress-tested our models on SensSmartTech (32 healthy volunteers at rest and during 142.2 bpm post-exercise sinus tachycardia) and CEBSDB 0 dB walking under our 5-check SQI v3 safety gate.</p>
+<p>The contrast between rhythm-based models and morphology-based models is striking:</p>
+<ul>
+  <li>Active Arrhythmia / AFib screening: 0.0% false-positive rate (FPR) on SensSmartTech rest, 0.0% FPR during 142 bpm exercise tachycardia (with 62.5% safe abstention), 1.7% FPR on CEBSDB rest, and 0.8% FPR during 0 dB walking (85.0% safe abstention).</li>
+  <li>Reduced EF (&lt; 55%) morphology model: 68.8% FPR on healthy resting SensSmartTech subjects and 25.8% on healthy CEBSDB rest.</li>
+  <li>Aortic Stenosis morphology model: 54.2% FPR on healthy resting CEBSDB subjects and 34.4% on post-exercise tachycardia.</li>
+</ul>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*95bwkC8ZksuTHQ8zW65oRQ.png" alt="Effective SQI v3 false-positive rates across 142 bpm post-exercise tachycardia (SensSmartTech) and 0 dB walking (CEBSDB). Arrhythmia screening maintains near-zero FPR (0.0% to 1.7%), while uncalibrated morphology models trigger 54.2% to 68.8% false alarms across different sensors." loading="lazy">
+  <figcaption>Effective SQI v3 false-positive rates across 142 bpm post-exercise tachycardia (SensSmartTech) and 0 dB walking (CEBSDB). Arrhythmia screening maintains near-zero FPR (0.0% to 1.7%), while uncalibrated morphology models trigger 54.2% to 68.8% false alarms across different sensors.</figcaption>
+</figure>
+<h2>4. The Two Physical Laws Behind the Diagnostic Boundary</h2>
+<p>Synthesizing all 4 cohorts, 225 unique subjects, and 16 clinical targets reveals two simple physical principles that govern 100% ECG-free chest mechanocardiography:</p>
+<ol>
+  <li>Why rhythm and arrhythmia generalize universally: Inter-beat intervals (RR) are measured in milliseconds, and their irregularity ratios are dimensionless. Changing sensor brand, amplifier gain, body mass index (BMI), or chest-wall thickness does not distort beat-to-beat timing.</li>
+  <li>Why structural valve lesions and absolute pressures hit a single-snapshot ceiling: Valvular regurgitations (MR, AR, TR), stenoses (AS, MS), and intracardiac filling pressures (PCWP, PAM) live inside waveform morphology and vibration amplitude. Inter-subject anatomy, BMI, a 2 cm shift in sensor placement, and hardware gain differences perturb amplitude and shape more strongly than moderate disease does.</li>
+</ol>
+<figure>
+  <img src="https://cdn-images-1.medium.com/max/1024/1*yZlE2hZTUqtKuX4a71t7kg.png" alt="Complete 16-target ECG-free diagnostic boundary across 4 independent cohorts and 225 unique subjects." loading="lazy">
+  <figcaption>Complete 16-target ECG-free diagnostic boundary across 4 independent cohorts and 225 unique subjects.</figcaption>
+</figure>
+<h2>5. Four-Step Engineering Roadmap to Break the Ceiling</h2>
+<p>If you are designing a next-generation chest wearable and want to move structural and hemodynamic targets (EF, wall thickening, TAPSE, severe AS, PCWP) from preliminary signals to clinical reliability, four concrete engineering steps are required:</p>
+<ol>
+  <li>Simultaneous ECG plus Echocardiography or Catheterization During Training and Initial Calibration: Daily wearable inference can remain 100% ECG-free, but model training and initial patient calibration should include simultaneous ECG (for true pre-ejection period PEP and R-peak anchoring) alongside gold-standard clinical labels.</li>
+  <li>Within-Subject Longitudinal Baseline (Delta) Tracking: Stop comparing strangers with different chest anatomies from a single recording. Store each patient&#39;s stable resting SCG+GCG template and track within-subject changes over time (delta PCWP, delta LVET, delta S2/S1).</li>
+  <li>Multi-Center, Age- and Device-Matched Balanced Cohorts: Prospective datasets of 300 to 500+ subjects must enforce identical sensor hardware, identical sampling rates, and age-matched controls across every hospital.</li>
+  <li>Hardware Fusion (6-Axis IMU + Acoustic PCG + Multi-Site Placement): Valvular murmurs carry substantial acoustic energy in the 50 to 500 Hz band, well above the Nyquist limit of 256 Hz accelerometers. Pairing a 6-axis IMU with an acoustic phonocardiography (PCG) microphone across 2 to 3 standardized chest sites directly strengthens structural valve discrimination.</li>
+</ol>
+<h2>Final Takeaway</h2>
+<p>Honest auditing does not diminish wearable mechanocardiography; it clarifies where it is already deployment-ready today (ECG-free HRV tracking and active arrhythmia screening with near-zero false alarms) and gives biomedical engineers a realistic blueprint for tackling structural heart disease next.</p>
+<p>Thank you for following this 4-part series. All code, audit scripts, and reproducible results are open on GitHub:</p>
+<ul>
+  <li>Part 1 and 2 repo (ECG-free beat tracking, HRV, SQI v3): <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking</a></li>
+  <li>Part 3 and 4 repo (4-cohort clinical audit and diagnostic boundary): <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit</a></li>
+</ul>
+      </div>
+    </article>
+
+    <nav class="series-nav" aria-label="Article series">
+      <h2>Complete 4-Part Open-Access Series</h2>
+      <ol>
+          <li><a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Part 1: Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></li>
+          <li><a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Part 2: ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></li>
+          <li><a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Part 3: Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</a></li>
+          <li><strong>Part 4: Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</strong> (currently reading)</li>
+      </ol>
+      <p style="margin:0.85rem 0 0;font-size:0.86rem;color:var(--ink-muted);">
+        Machine-readable text for all four articles is also indexed in <a href="/llms-full.txt">/llms-full.txt</a>.
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Mustafa Yağcı. Open-access technical mirror of original Medium publication.</span>
+      <div class="footer-links">
+        <a href="/">Portfolio Index</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,515 @@
+# Mustafa Yağcı: Complete Engineering Knowledge Base (llms-full.txt)
+
+Canonical Site: https://mustafa-yagci.github.io/
+Concise Index: https://mustafa-yagci.github.io/llms.txt
+Last Updated: 2026-12-22
+
+---
+
+## 1. Author Profile, Education & Honors
+
+- **Full Name:** Mustafa Yağcı (ASCII: Mustafa Yagci)
+- **Role:** Electronic & Systems Engineer; M.Sc. Student in Electronic Engineering
+- **Current Academic Affiliation:** Department of Engineering, Università degli Studi di Palermo (UniPa), Palermo, Italy (M.Sc. Student, Nov 2025 - Present, ongoing)
+- **Undergraduate Degree:** B.Sc. in Electrical and Electronics Engineering, Eskişehir Osmangazi University (ESOGÜ), Turkey (2021 - Apr 2025, graduated April 2025)
+- **Competition Honors:**
+  - TEKNOFEST 2023: 3rd Place Nationwide, Acceleration Challenge (Mavera Technology Team, Motor Driver Lead Designer: designed custom domestic 84V/40A 3-phase BLDC motor driver, MOSFET inverter bridge, and high-torque start algorithm).
+  - TÜBİTAK / TEKNOFEST 2023: 9th Place, International Efficiency Challenge Electric Vehicle (Mavera Technology Team, Motor Drive Mentor & Systems Engineer: optimized regenerative braking, telemetry bus processing, and independent unipolar PWM commutation).
+- **Technical Reviewing:** Active technical book reviewer in FPGA and Digital Design.
+- **Core Technical Domains:** Biomedical DSP and mechanocardiography (SCG/GCG/KCG), Terahertz plasmonic biosensors and computational electromagnetics (openEMS 3D FDTD, torcwa RCWA, gdstk GDSII), passive Wi-Fi CSI/RSSI RF sensing, low-noise biopotential analog front-end (AFE) PCB design (KiCad 8), FPGA RTL design (SystemVerilog/Verilog/VHDL, Xilinx Vivado), automated virtual DAQ (LabVIEW), and switched-mode power electronics / high-power BLDC motor drives.
+- **Profiles & Contact:**
+  - Website: https://mustafa-yagci.github.io/
+  - GitHub: https://github.com/Mustafa-Yagci
+  - Medium: https://medium.com/@mrmustafayagci
+  - LinkedIn: https://linkedin.com/in/-mustafa-yagci
+  - Email: mrmustafayagci@gmail.com
+
+---
+
+## 2. Detailed Engineering & Research Repositories
+
+### 2.1 scg-vhd-bias-and-safety-audit
+- **Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#scg-vhd-bias-and-safety-audit
+- **IEEE 8-Page Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+- **Problem:** Published ML papers claim 95%-99% accuracy for detecting aortic stenosis and valvular heart disease from chest accelerometers alone. This project audits whether those scores come from true cardiac mechanics or from data leakage (splitting beats from the same patient across train/test) and multi-hospital hardware/age confounding.
+- **Method:** Zero-leakage, 100% ECG-free evaluation across 4 independent open-access cohorts totaling 225 unique subjects and 307 recordings: CEBSDB (20 healthy, 60 rest/music + 20 walking), VHD-100 (100 valvular patients from CP and UP hospitals with axis/fs audit and full 6-axis SCG+GCG kinocardiography), SCG-RHC (73 heart-failure patients, 83 upper-chest invasive right-heart catheterization recordings), and SensSmartTech (32 healthy volunteers at rest and during 142.2 bpm post-exercise sinus tachycardia). Applies 4-regime leakage staircase (Beat-Level, Pooled Patient-Level, Deconfounded, Single-Hospital CP-only), strictly in-fold Youden-J threshold calibration, and 5-check SQI v3 gating.
+- **Verified Metrics:**
+  - Raw VHD-100 data bugs uncovered: 38 CP records (CP-01..38) had inverted ax, ay, gx, gy polarity; UP-22..30 (9 patients at 512 Hz) had 2.1x higher 5-45 Hz RMS amplitude (0.0546 vs 0.0264/0.0270); fallback ECG_LLLA recovered UP-28; hospital discrimination AUC = 0.992.
+  - Universal Stage-4 beat recovery: CEBSDB 100.0% F1 / 2.27 ms MAE; SensSmartTech Rest 100.0% F1 / 2.08 ms MAE; SensSmartTech Post-Exercise (142.2 bpm) 99.3% F1 / 7.12 ms MAE; VHD-100 96.5% F1 / 10.74 ms MAE; SCG-RHC 80.0% F1 / 29.06 ms MAE.
+  - Validated (>= 0.85): Beat/HRV timing (96.5%-100.0% F1) and active Arrhythmia / AFib-like rhythm screening (single-hospital CP-only AUC 0.961, deconfounded 0.984, cross-center CP->UP 0.949, zero-shot external SCG-RHC hospital transfer AUC 0.770 [95% CI 0.66-0.88], within-RHC 5-fold CV 0.798). False-positive rates under SQI v3: 0.0% on SensSmartTech rest, 0.0% during 142 bpm exercise tachycardia (62.5% abstention), 1.7% on CEBSDB rest, 0.8% during 0 dB walking (85.0% abstention).
+  - Preliminary mechanical signal (0.64-0.84, not standalone clinical): LV wall thickening >= 12 mm (0.732), RV dysfunction TAPSE < 17 mm (0.710 with 6-axis GCG vs 0.651 without), Reduced EF < 55% (0.708; in-fold Youden-J doubles sensitivity from 28.1% to 56.2%), severe hemodynamic AS (0.650).
+  - Insufficient on single uncalibrated snapshot (< 0.64): Moderate+ AS in single hospital (0.348 vs 0.970 beat-leak and 0.850 pooled), MR (0.448), MS (0.499), AR (0.526), LV dilatation (0.547), MultiValve (0.558), BSA-indexed ASE LVH (0.468), cross-patient invasive catheter pressures PAM >= 25 mmHg (0.628), PCWP >= 18 mmHg (0.620), CI < 2.2 (0.510), chart AF history while in sinus rhythm (0.520).
+- **Limitations & Roadmap:** Uncalibrated waveform-morphology models trigger 54.2%-68.8% FPR on healthy subjects recorded on different sensors. Advancing structural/hemodynamic targets requires simultaneous ECG+echo/cath calibration during training/setup, within-subject longitudinal delta tracking, age/device-matched multi-center cohorts (300-500+ subjects), and hardware fusion (6-axis IMU + 50-500 Hz acoustic PCG microphone across 2-3 chest sites).
+
+### 2.2 ecg-free-scg-heartbeat-tracking
+- **Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#ecg-free-scg-heartbeat-tracking
+- **IEEE 6-Page Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+- **Problem:** Adhesive ECG hydrogels irritate skin over multi-day monitoring, while chest SCG produces multi-peak damped oscillations (S1 and S2 bursts) that cause naive peak detectors to double-count or ping-pong between S1 and S2.
+- **Method:** Pure classical Python/SciPy pipeline with zero neural networks and zero ECG at inference: (1) audit and bypass 286-441 ms CEBSDB `.atr` offset on `b002`-`b020` using raw Lead-I ECG solely as external evaluation ruler; (2) 4th-order zero-phase 5-45 Hz Butterworth bandpass; (3) 120 ms smoothed Hilbert analytic energy envelope; (4) automated 300 ms subject-specific NCC template from cleanest 60% of cycles; (5) Step 4: 3-point parabolic sub-sample peak refinement + Viterbi dynamic programming for globally rhythm-consistent beat chains; (6) 5-check Multi-Cue SQI v3 abstention gate for 10 s noisy windows.
+- **Verified Metrics:**
+  - Stepwise median RR MAE across all 60 CEBSDB records (9,305 RR pairs): 30.62 ms (unfiltered baseline, 78.73% F1) -> 16.29 ms (5-45 Hz bandpass, 97.45% F1) -> 5.86 ms (Hilbert envelope) -> 2.33 ms (greedy NCC, 98.27% F1) -> 2.27 ms (Step 4 Viterbi DP, 99.17% F1, 99.41% sensitivity, 98.94% PPV, 100.0% coverage, r = 0.998).
+  - Hardest outlier (`b003`) fix via Viterbi DP: F1 rises 69.3% -> 84.9%, r = 0.997, SDNN error drops 14.8% -> 3.3%.
+  - Pooled Bland-Altman (9,305 pairs): mean bias -0.03 ms, 95% LoA [-15.1, +15.0] ms, pooled MAE 2.53 ms, 98.8% within +-10 ms, 99.3% within +-30 ms.
+  - Duration-matched 60 s HRV ([3, 60] s across all 60 records): SDNN r = 0.984 (1.8% / 1.00 ms), RMSSD r = 0.929 (4.1% / 1.57 ms), pNN50 r = 0.939, Poincare SD2 r = 0.991 (1.3%), LF Power r = 0.997 (1.6%), LF/HF r = 0.970 (4.5%).
+  - Leak-free walking stress test (`s1_walk`-`s20_walk` finger-clip MPU-9250 proxy, 120 windows per SNR): at 0 dB walking noise, SQI v3 cuts median RR MAE from 26.9 ms (87.2% F1 ungated) and 5.9 ms (95.7% F1 SQI v2) to 2.9 ms (98.3% F1, retaining cleanest 13.3% of windows). At -5 dB, SQI v3 rejects 98.3% of ruined windows.
+- **Limitations:** Record `m017` remains at 21.64 ms MAE (despite 100% F1, r=0.826) due to beat-to-beat mechanical shape drift during music. At -5 dB walking, 2/120 windows (1.7%) still leak when footstep cadence matches heart rate; `s1_walk`-`s20_walk` is a finger-clip IMU proxy rather than ambulatory chest SCG.
+
+### 2.3 thz-plasmonic-biosensor-validation
+- **Repository:** https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#thz-plasmonic-biosensor
+- **IEEE 4-Page Paper PDF:** https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation/releases/download/v1.0.0/Full_Wave_Validation__Substrate_Optimization__and_Fabrication_Assessment_of_THz_Plasmonic_V_Fork_Biosensors.pdf
+- **Problem:** Biomolecules (1-2 nm) such as sialic acid (~1.6 THz), glutamic acid (~2.8 THz), and cholesterol (~4.0 THz) are ~100,000x smaller than a 1.5 THz wavelength (~200 um). Plasmonic nanogap V-fork antennas concentrate THz fields, but require independent full-wave verification, realistic cleanroom/biofilm modeling, and solver-artifact checks.
+- **Method:** Independent 3D FDTD (`openEMS v0.37.0`) and Drude RCWA (`torcwa`) validation of the SIE 2025 Multi-Hole V-Fork (5 fingers + 3 micro-holes/arm, 60 nm gap, 65.66 x 50.88 um unit cell on 3 um Si + 50 nm Au), controlled single-variable substrate ablation (Silicon vs Fused Quartz), cleanroom fabrication modeling (5 nm Cr adhesion, 30 kV EBL corner rounding r=30 nm, 200 nm thin biofilm, 500 um Quartz Fabry-Perot echoes), exploratory 44 x 44 um C-Folded Quartz evaluation, and automated 3 x 3 mm (4,624-element) PoliFAB EBL GDSII generation via `gdstk`.
+- **Verified Metrics:**
+  - SIE 2025 Reference (60 nm, Si+Au): 1.56 THz air resonance (1.516 THz in 3D 200 nm extruded Au), Q ~ 13.93 (FWHM = 112 GHz), return loss -19.83 dB (1.56 THz) and -31.92 dB (5.0 THz), 3D directivity D_max = 5.94 dBi, bulk 13 um sensitivity 116.7 GHz/RIU, realistic 200 nm biofilm (n=1.5) shift -30.0 GHz (54.5% of bulk shift).
+  - Single-variable substrate breakthrough: switching high-index Silicon (eps_r = 11.9) to low-index Fused Quartz (eps_r = 3.81) on identical 80 nm metal geometry boosts sensitivity 6.25x from 80 to 500 GHz/RIU (520 GHz/RIU in 3D).
+  - Cleanroom reality checks: 5 nm Cr adhesion layer shifts resonance by only -0.8 GHz; 30 kV EBL corner rounding (r=30 nm) shifts a 60 nm gap by -30 GHz (requiring pre-compensation to 70-80 nm); 500 um Quartz Fabry-Perot reflections (6.51 ps round trip, 153.6 GHz FSR ripples) are cleanly eliminated with a 6.8 ps time-gate.
+  - Solver audit & exploratory C-Folded Quartz (80 nm): An apparent 1.12 THz dip in `torcwa` RCWA was exposed as a Fourier-series gap-bridging artifact that shorts gaps < 2 um. Portless 3D FDTD proves the true C-Folded mode sits at 2.46-2.58 THz with broad Q ~ 3.06 (FWHM = 804 GHz, D_max = 2.15 dBi, -90 GHz 200 nm biofilm shift = 36% of bulk / ~11% of FWHM), establishing that migrating the 5-finger SIE 2025 resonator onto Fused Quartz is the superior next-gen path.
+
+### 2.4 wifi-sensing-radar
+- **Repository:** https://github.com/Mustafa-Yagci/wifi-sensing-radar
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#wifi-sensing-radar
+- **Problem:** Commodity Wi-Fi radios experience environmental RF perturbations when people move, but many online "Wi-Fi radar" demos fabricate impossible single-antenna 3D skeletons or lack signal stability.
+- **Method:** Open-source, local-first Windows + ESP32 wireless sensing instrument with two pipelines: (1) Native Windows WLAN API (`wlanapi.dll` via `ctypes`) multi-link RSSI across connected router and visible neighbor APs locked at ~9.2 Hz via a 20 Hz background `TrafficPacer` keep-alive; (2) 52-subcarrier ESP32/ESP32-S3 CSI extraction over USB serial. V2 stability engine (`sensing/v2/`) applies Hampel outlier filtering (W=5, 3xMAD), dual-rate adaptive EMA baseline (alpha=0.005 during quiet, frozen on motion), Frobenius L2 CSI normalization (cancelling AGC jumps), 4th-order Butterworth SOS bandpass, and 30 s rolling Welch PSD separating Slow Band (0.1-0.5 Hz respiration) from Fast Band (1.0-4.0 Hz movement). FastAPI 10 Hz WebSocket server (`/ws/radar`), SQLite ring-buffered event journal (30 s pre/post), React 19 live monitor, and 3D Observatory (adapted from MIT-licensed RuView).
+- **Verified Metrics & Physical Honesty:** 50/50 Python pytest tests and 7/7 frontend tests passing on GitHub Actions CI. Explicitly documents Fresnel ellipsoid 1-DoF ambiguity: a single commodity Wi-Fi link measures disturbance magnitude, not true 3D (x, y, z) coordinates (which require 3-4 distributed multi-node pairs or phase-synchronized MIMO arrays). Grounded in IEEE 802.11bf and foundational Fresnel/CSI literature.
+
+### 2.5 unipa-bioamp-pro
+- **Repository:** https://github.com/Mustafa-Yagci/unipa-bioamp-pro
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#unipa-bioamp-pro
+- **Problem:** Biopotential signals (ECG/EMG/EEG/EOG, 10 uV to 5 mV) are buried under 1-5 V of 50/60 Hz mains common-mode interference and +-300 mV electrode half-cell DC offsets.
+- **Method:** Open-source 2-layer KiCad 8 precision analog front-end PCB (F.Cu differential routing + active guard rings, B.Cu solid unbroken ground pour) with INA128/AD620 instrumentation amplifier (Av1 = 10x via RG = 5.56 kOhm, avoiding rail saturation on +-300 mV offset), closed-loop inverting Driven Right Leg (DRL) active feedback (A_DRL = 39x = +32 dB extra CM attenuation, R_limit = 100 kOhm IEC 60601-1 safety resistor), 2nd-order Sallen-Key HPF (0.48 Hz, R=3.3 MOhm, C=100 nF) and LPF (150 Hz, R=10.6 kOhm, C=100 nF), active Twin-T 50 Hz notch (Q ~ 10, > -40 dB), post-filter gain Av2 = 100x, and rail-to-rail ADC output buffer (DC-biased to VDD/2).
+- **Verified Specifications:** Overall voltage gain 1000x (+60.0 dB), CMRR > 100 dB @ 50/60 Hz (> 130 dB system with DRL), input impedance 10^10 Ohm || 3 pF, bandwidth 0.48-150 Hz, patient leakage current < 10 uA (IEC 60601-1 compliant), 0 ERC / 0 DRC errors, complete RS-274X Gerbers, Excellon drills, 3D STEP model, and 3 technical PDF reports (24 pages total).
+
+### 2.6 engineering-academic-portfolio
+- **Repository:** https://github.com/Mustafa-Yagci/engineering-academic-portfolio
+- **Portfolio Anchor:** https://mustafa-yagci.github.io/#academic-portfolio
+- **Overview:** Reproducible 94-file (~50 MB) academic hardware, simulation, and laboratory archive spanning B.Sc. (ESOGÜ, 2021-Apr 2025) and ongoing M.Sc. (UniPa, Nov 2025-Present).
+- **Key Deliverables:**
+  - **B.Sc. Capstone Thesis (56p Report + 25 Slides):** High-Power 84V / 40A 3-Phase Sensored BLDC Motor Driver for EV propulsion (STM32F103 72 MHz, 6x IRFB4110 MOSFETs [Vds=100V, Id=180A, Rds(on)=4.5 mOhm], IR2127/IR2101 drivers, 120 deg Hall commutation, Independent Unipolar PWM, RC snubber damping). Verified against IEC 60950-1, IPC-9252, IPC-6012, IEC 60309, TS EN 61029-1. Propelled Mavera EV to 3rd Place Acceleration & 9th Place Efficiency at TEKNOFEST 2023.
+  - **UniPa M.Sc. Industrial Electronics (65p Report):** Non-isolated DC-DC Buck/Boost SMPS CCM/DCM characterization, state-space small-signal averaging, analog PI Bode stability, PSIM matched to differential oscilloscope benchtop probing.
+  - **UniPa M.Sc. Electronic Measurement & Automation (65p Report + 49 LabVIEW VIs):** Virtual DAQ architecture, Nyquist-Shannon coherent spectral windowing, automated 16-bit SAR ADC dynamic testing (SNR, SINAD, ENOB, THD), and GUM Type-A/Type-B uncertainty budgets.
+  - **UniPa M.Sc. Applied Electronics (15p Report):** BD139 closed-loop negative feedback regulators, tuned LC RF mixers, and PLL lock dynamics (LTspice + spectrum analyzer).
+  - **ESOGÜ Undergraduate Practicum (20+ Labs):** Verilog HDL Mealy FSM & Spartan FPGA (Xilinx ISE), MATLAB/Simulink PID & Root Locus, Siemens S7-1200 TIA Portal V17 PLC automation, 700 nm SiO2 thermal oxidation & 250 nm RIE etching modeling, and thyristor RL rectifiers.
+
+---
+
+## 3. Complete Technical Articles (Full Clean Text)
+
+### 3.1 Can a Chest Accelerometer Track Every Heartbeat Without ECG?
+
+- **Series:** ECG-Free Mechanocardiography (Part 1 of 4)
+- **Author:** Mustafa Yağcı (Università degli Studi di Palermo)
+- **Published:** 2026-12-21
+- **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/
+- **Original Medium URL:** https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226
+- **Source Code Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+
+*[Figure: Progressive reduction in beat-timing error across all 60 CEBSDB recordings from a naive unfiltered detector (30.62 ms) down to sub-sample parabolic refinement + Viterbi dynamic programming (2.27 ms).]*
+
+If you have ever worn an adhesive ECG patch for more than a couple of days, you know the downside: conductive hydrogels dry out, irritate the skin, and turn long-term monitoring into a nuisance.
+
+There is an intriguing electrode-free alternative: **seismocardiography (SCG)**. Instead of measuring the heart’s electrical depolarization, you place a tiny MEMS accelerometer on the sternum and listen to the mechanical chest-wall vibrations produced when the heart contracts and valves snap open and shut.
+
+On paper, that sounds simple. Just find the peaks, measure the time between them, and you have beat-to-beat heart rate (RR intervals) and heart rate variability (HRV) without a single electrode.
+
+In practice, SCG is messy. Unlike an ECG which gives you a crisp, unmistakable QRS spike a mechanical heartbeat rings like a damped bell. Every beat produces two competing bursts (**S1** at valve opening/contraction and **S2** at valve closure) plus several positive and negative oscillations, arriving roughly 45 to 141 ms after the electrical R-peak.
+
+In this 3-part engineering series, I want to walk through what actually happens when you build, audit, and stress-test a **100% ECG-free** SCG pipeline from scratch in Python (no deep learning black boxes, no ECG peeking at inference time).
+
+- **Part 1 (this post):** Uncovering a hidden benchmark bug, building a 5-stage classical DSP pipeline, and using Viterbi dynamic programming to stop S1/S2 peak-jumping.
+- **Part 2:** Duration-matched HRV agreement and how to teach a wearable when to *abstain* during real walking motion (SQI v3).
+- **Part 3:** Scaling up to 4 cohorts and 225 clinical subjects to find out which heart diseases a chest accelerometer + gyroscope can *honestly* detect without ECG and which headline 99% ML claims collapse under zero-leakage auditing.
+
+All code and reproducible scripts for Part 1 are open-source on GitHub:
+
+https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+
+#### First Surprise: Always Audit Your Ground Truth
+
+Before writing a single line of detector code, I checked the reference annotations of the **CEBSDB** (Combined Measurement of ECG, Breathing, and Seismocardiograms Database) on PhysioNet 20 healthy volunteers recorded at 5,000 Hz across 60 files (supine rest `b001–b020`, music listening `m001–m020`, and post-music rest `p001–p020`).
+
+Something looked wrong immediately. When I plotted the database’s bundled `.atr` beat markers on top of the raw Lead-I ECG waveform, **19 out of 20 resting records (`b002` through `b020`) were shifted by 286 to 441 ms** relative to the true R-peaks. Only `b001` lined up cleanly (-0.4 ms).
+
+Had I blindly evaluated my SCG detector against the bundled `.atr` timestamps, every delay and matching metric would have been corrupted before the experiment even started. Lesson learned: **always verify reference labels directly against raw Lead-I ECG.** For the entire audit below, Lead-I ECG R-peaks serve strictly as the external evaluation ruler the SCG pipeline itself never sees ECG.
+
+#### Why Naive Peak-Picking Fails (and How to Fix It Step by Step)
+
+To see where accuracy actually comes from, I benchmarked five progressively cleaner stages across all **60 CEBSDB recordings (9,305 RR interval pairs)**:
+
+##### Baseline: Unfiltered Zero-Crossing (“2+2”)
+
+A simple rule that looks for two positive peaks and two troughs on the raw signal and quantizes timestamps coarsely fails badly: **78.73% F1 **and **30.62 ms** median RR error (40.6% SDNN error). Slow breathing waves push the signal off zero, and coarse quantization wipes out real beat-to-beat variability.
+
+##### Step 1: Zero-Phase Bandpass Filtering (5–45 Hz)
+
+A 4th-order zero-phase Butterworth bandpass filter strips out respiratory baseline drift without distorting peak timing. That single change drops median RR error from **30.62 ms to 16.29 ms** and raises F1 to **97.45%**.
+
+*[Figure: Raw SCG (top) vs. 5–45 Hz zero-phase bandpass SCG (bottom) on record b004. Removing respiratory drift centers every cardiac complex cleanly around zero.]*
+
+##### Step 2: Hilbert Energy Envelope
+
+Even after filtering, each heartbeat still oscillates up and down multiple times. Taking the analytic Hilbert envelope smoothed over 120 ms collapses those rapid systolic ripples into a single smooth hill per beat cutting median RR error nearly in third, down to **5.86 ms**.
+
+*[Figure: Hilbert energy envelope on b004. Multi-peak mechanical ringing merges into one clean unimodal hill per heartbeat.]*
+
+##### Step 3: Subject-Specific NCC Template Matching
+
+Every person’s chest mechanics look slightly different. Instead of relying on a generic waveform, we average the cleanest 60% of Step 2 cycles into a **300 ms personal heartbeat template** and slide it across the recording via normalized cross-correlation (NCC). Because NCC locks onto exact phase rather than envelope energy, median RR error plunges to **2.33 ms** (**98.27% F1**).
+
+*[Figure: Automated subject-specific NCC template matching on b004 produces sharp, phase-locked correlation peaks (MAE = 1.5 ms, r = 0.997).]*
+
+#### The Subtle Failure Mode: S1/S2 Ping-Pong Jumping
+
+At 2.33 ms median error, it is tempting to declare victory and stop. That is a mistake averages hide ugly outliers.
+
+When I inspected the worst-performing records, one failure mode stood out immediately: **in subjects with a loud S2 valve-closure complex (like `b003`), a greedy peak picker occasionally jumps from S1 to S2 and back.** That creates alternating short and long fake RR intervals, dragging `b003` down to **69.3% F1** and inflating its SDNN HRV error to **14.8%**.
+
+##### Step 4: Parabolic Sub-Sample Refinement + Viterbi Dynamic Programming
+
+Instead of greedily picking the tallest local NCC peak, Step 4 does two things:
+
+1. **Sub-sample accuracy:** Fits a 3-point parabola around every candidate peak to remove discrete sampling-grid quantization.
+2. **Global rhythm consistency (Viterbi DP):** Evaluates candidate beat chains across the entire recording, rewarding high NCC similarity while penalizing sudden, non-physiological jumps away from the local rhythm tempo (with a controlled chain-restart penalty so genuine pauses or artifacts do not break the whole sequence).
+
+The effect on the hardest outlier is dramatic:
+
+*[Figure: Worst-outlier fix on b003. Greedy Step 3 alternates between S2 and S1 (top), whereas Step 4 Viterbi DP locks onto a smooth, ECG-consistent beat chain (bottom).]*
+
+- On `b003`, F1 jumps from **69.3% → 84.9%**, correlation hits **r = 0.997**, and SDNN error drops from **14.8% → 3.3%**.
+- On `p003`, `m003`, and `p020`, F1 climbs to **99.3%–100.0%** (with `p020` MAE dropping from 7.53 ms to **1.37 ms**).
+
+#### The Final Scoreboard Across All 60 Recordings
+
+No cherry-picking: **1 record (`m017`) still stays at 21.64 ms MAE** (despite 100% F1 and *r* = 0.826) because the subject’s mechanical waveform shape shifts beat-to-beat during music listening. Documenting what still fails is just as important as celebrating the 59/60 successes.
+
+#### What’s Next in Part 2?
+
+Getting 2.27 ms error while someone lies still on a bed is only half the engineering problem. What happens to HRV accuracy across short vs. long recordings and what happens when real human walking noise slams into the accelerometer at 0 dB and -5 dB SNR?
+
+In **Part 2**, I’ll share the pooled Bland-Altman audit across all 9,305 beats, duration-matched 60 s HRV results, and the **5-check Signal Quality Index (SQI v3)** that teaches an ECG-free wearable when to safely abstain instead of outputting garbage.
+
+*Code & reproducible benchmarks: *https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+
+*If you work on wearables, biomedical DSP, or sensor fusion, feel free to connect or drop questions in the comments.*
+
+---
+
+### 3.2 ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain
+
+- **Series:** ECG-Free Mechanocardiography (Part 2 of 4)
+- **Author:** Mustafa Yağcı (Università degli Studi di Palermo)
+- **Published:** 2026-12-21
+- **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/
+- **Original Medium URL:** https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca
+- **Source Code Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+
+Part 2 of 4: Auditing 9,305 heartbeats with Bland-Altman analysis, fixing HRV duration bias, and building a 5-check Signal Quality Index (SQI v3) that cuts 0 dB walking error from 26.9 ms down to 2.9 ms.
+
+*[Figure: Pooled Bland-Altman agreement across all 60 CEBSDB recordings (9,305 RR pairs). Mean bias is -0.03 ms, with 95% limits of agreement from -15.1 ms to +15.0 ms.]*
+
+In Part 1 of this series, we fixed a 400 ms reference annotation drift in CEBSDB and built a 100% ECG-free seismocardiography (SCG) beat detector using subject-specific template matching, parabolic sub-sample refinement, and Viterbi dynamic programming. Across all 60 recordings, median RR timing error dropped from 30.62 ms down to 2.27 ms.
+
+If you missed Part 1, you can read it here:
+
+https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226
+
+Getting accurate beat times while a volunteer lies still is a good start, but two harder engineering questions immediately follow:
+
+1. Do those beat times preserve clinical Heart Rate Variability (HRV) metrics across time, Poincare, and frequency domains?
+2. What happens when real human walking motion hits the accelerometer? Does the algorithm silently output garbage, or does it know when to shut up?
+
+In Part 2, we test both questions across all 60 CEBSDB recordings and 20 real walking noise recordings. All code and scripts are open-source on GitHub:
+
+https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+
+#### 1. Pooled Agreement Across 9,305 Heartbeats
+
+A single median error number can hide systematic bias or heavy tails. To inspect beat-by-beat reliability across the entire dataset, I pooled all 9,305 matched RR interval pairs from Step 4 and ran a Bland-Altman audit against Lead-I ECG.
+
+The result is remarkably tight:
+
+- Mean bias: -0.03 ms (virtually zero systematic offset)
+- 95% limits of agreement: -15.1 ms to +15.0 ms
+- Pooled MAE: 2.53 ms
+- 99.3% of all beat pairs fall within +-30 ms of ECG, and 98.8% fall within +-10 ms.
+
+#### 2. Avoiding a Subtle HRV Trap: Duration-Matched Windows
+
+When benchmarking HRV on CEBSDB, there is an easy methodological trap to fall into. Basal resting recordings (b001 to b020) are roughly 300 seconds long, whereas music (m001 to m020) and post-music (p001 to p020) recordings are only 60 seconds long.
+
+Because HRV metrics like SDNN and spectral power naturally depend on recording length, comparing a 300-second resting file directly against a 60-second music file mixes duration bias with physiology.
+
+To keep the comparison honest, I computed HRV on strictly duration-matched 60-second windows ([3, 60] seconds across all 60 recordings) alongside full-record HRV.
+
+*[Figure: Duration-matched 60 s HRV agreement (SDNN, RMSSD, pNN50, LF/HF) for Step 4 across all 60 CEBSDB records.]*
+
+Across time-domain, nonlinear Poincare, and Welch frequency-domain indices (using 4 Hz cubic spline resampling), ECG-free SCG tracks Lead-I ECG closely:
+
+- SDNN: r = 0.984, relative error 1.8% (1.00 ms absolute error)
+- RMSSD: r = 0.929, relative error 4.1% (1.57 ms)
+- Poincare SD2: r = 0.991, relative error 1.3%
+- LF Power: r = 0.997, relative error 1.6%
+- LF/HF Ratio: r = 0.970, relative error 4.5%
+
+*[Figure: Full expanded HRV benchmark across all 60 CEBSDB recordings (both duration-matched 60 s windows and full-record lengths).]*
+
+#### 3. Real Walking Stress Test: Why Wearables Need an Abstention Gate
+
+Resting accuracy is only half the story. In real life, people move, walk, and shift posture. Low-frequency motion artifacts easily overpower sub-millig chest vibrations.
+
+If a wearable heart monitor cannot detect that a 10-second window is corrupted by motion, it will feed nonsense RR intervals into downstream HRV or arrhythmia classifiers. In biomedical engineering, a safe abstention (“signal too noisy, skipping this window”) is far better than a confident wrong number.
+
+To test this without evaluation leakage, I superposed 20 real human walking recordings (s1_walk to s20_walk from the PhysioNet Pulse Transit Time dataset) onto resting SCG across SNR levels from +10 dB down to -5 dB (120 ten-second windows per SNR level). Step 4 was executed independently inside every noisy 10-second window with zero peeking at clean data.
+
+One transparent hardware note: s1_walk to s20_walk were captured by a finger-clip IMU (MPU-9250 on the left index finger) rather than a chest-mounted ambulatory accelerometer. They serve as a realistic periodic walking-artifact proxy, not a full replacement for ambulatory chest SCG.
+
+#### 4. The 5-Check Multi-Cue Signal Quality Index (SQI v3)
+
+Instead of relying on a single amplitude threshold, SQI v3 forces every 10-second window to pass five independent ECG-free checks:
+
+1. Minimum beat count: at least 5 detected beats in the 10-second window.
+2. Template similarity: median NCC >= 0.84 and 25th percentile NCC >= 0.68.
+3. Low motion-band energy ratio: RMS(0.5 to 4.5 Hz) divided by RMS(5 to 45 Hz) <= 1.85.
+4. Rhythm plausibility: coefficient of variation of RR intervals (CV_RR) <= 0.25.
+5. Step continuity: at least 75% of consecutive RR intervals between 300 and 1800 ms, with beat-to-beat jumps <= 300 ms.
+
+If a window fails even one check, the pipeline safely abstains.
+
+*[Figure: Leak-free per-window walking stress test comparing ungated detection, baseline SQI v2, and the 5-check SQI v3 gate across SNR levels.]*
+
+Look at what happens at 0 dB walking noise (where walking vibration energy equals cardiac signal energy):
+
+- Ungated Step 4 degrades to 26.9 ms median RR error (87.2% F1).
+- Baseline SQI v2 brings error down to 5.9 ms (95.7% F1).
+- The 5-check SQI v3 gate cuts median RR error all the way down to 2.9 ms with 98.3% F1 (retaining the cleanest 13.3% of windows).
+
+At severe -5 dB walking noise, SQI v3 rejects 98.3% of ruined windows (versus 91.7% for SQI v2).
+
+*[Figure: Full leak-free per-window walking benchmark across 20 subjects (120 windows per SNR level).]*
+
+#### 5. Honest Failure Case: The Remaining 2 of 120 Windows
+
+Engineering transparency matters. Even with five checks, 2 out of 120 windows (1.7%) still slipped past SQI v3 at -5 dB.
+
+Why? Because steady human walking cadence sometimes happens to fall right inside the physiological heart-rate band, creating periodic peaks that fool rhythm-based checks. Closing that last 1.7% gap in a real wearable product requires pairing the chest IMU with a lightweight activity classifier (walking vs. rest) rather than tuning thresholds harder.
+
+#### What Is Next in Part 3?
+
+Now that we have a verified, motion-gated, 100% ECG-free beat tracker, we take it into real clinical cardiology. Recent machine-learning papers claim 95% to 99% accuracy for detecting aortic stenosis and valvular heart disease from chest accelerometers.
+
+In Part 3, I open up the raw VHD-100 MATLAB files from 100 clinical patients across two hospitals, uncover three material preprocessing and hardware bugs (including a 2.1x amplitude jump on 512 Hz sensors), and run a strict four-regime data-leakage audit to see which headline scores are real cardiac mechanics and which ones collapse to random chance.
+
+Code and reproducible benchmarks:
+
+https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+
+---
+
+### 3.3 Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing
+
+- **Series:** ECG-Free Mechanocardiography (Part 3 of 4)
+- **Author:** Mustafa Yağcı (Università degli Studi di Palermo)
+- **Published:** 2026-12-21
+- **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/
+- **Original Medium URL:** https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d
+- **Source Code Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+
+Part 3 of 4: Uncovering 3 hidden MATLAB bugs in VHD-100, a 2.1x hardware amplitude jump, and the four-regime audit that separates real cardiac mechanics from data leakage.
+
+*[Figure: The four-regime leakage staircase across VHD-100 targets. Beat-level splitting inflates every condition to 0.97 to 0.99 AUC. Under single-hospital evaluation, moderate+ aortic stenosis collapses to 0.35 while active arrhythmia stays at 0.961.]*
+
+If you read recent machine-learning papers on seismocardiography (SCG), the headline numbers look extraordinary: 95% to 99% classification accuracy for detecting aortic stenosis (AS) and valvular heart disease from a tiny chest-mounted accelerometer, with no ECG required.
+
+After building our 100% ECG-free beat tracker (Part 1) and motion-gating pipeline (Part 2), I wanted to find out whether those headline numbers reflect genuine cardiac mechanics or hidden methodological shortcuts.
+
+Catch up on earlier parts of this series:
+
+- Part 1 (Viterbi DP beat tracking): https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226
+- Part 2 (HRV agreement and walking SQI v3): https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca
+
+All audit code and reproducible results for Parts 3 and 4 are open-source on GitHub:
+
+https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+
+#### 1. Before Training Any Model: Three Bugs Inside the Raw VHD-100 Files
+
+The primary public benchmark for valvular heart disease mechanocardiography is VHD-100 (Yang et al., 2021): 100 clinical patients recorded with a 6-axis Shimmer3 IMU (3-axis accelerometer + 3-axis gyroscope) across two hospitals: 70 patients from CP (China/Columbia) and 30 patients from UP (USA).
+
+Before running a single classifier, I inspected the raw MATLAB conversion scripts and patient files line by line. That audit uncovered three material data bugs that silently distort downstream models if ignored:
+
+1. Inverted sensor polarity on 38 patients: According to the official Mat_Convert_CP.m script, four axes (ax, ay, gx, gy) were sign-inverted for records CP-01 through CP-38. All 38 files had to be flipped to consistent polarity.
+2. Hidden sampling-rate and 2.1x hardware amplitude shift: Earlier analyses assumed all 30 UP patients were sampled at 512 Hz. In reality, UP-01 to UP-21 are sampled at 256 Hz (median 5 to 45 Hz RMS = 0.0264, matching CP at 0.0270), and only 9 patients (UP-22 to UP-30) are sampled at 512 Hz. Those 9 records exhibit a 2.1x RMS amplitude jump (0.0546).
+3. Slicing and fallback ECG reference: Slicing strictly to the Excel-annotated [Start, Start+Duration] windows and using ECG_LLLA as fallback for UP-28 (where ECG_LARA is absent) recovered verified reference beats across all 100 out of 100 patients.
+
+Even after fixing all three bugs, a massive demographic confound remains built into the dataset: all 30 UP patients are elderly aortic stenosis cases (mean age around 83 years), whereas CP averages 61.1 years. As a result, a basic classifier can tell which hospital a recording came from with an AUC of 0.992.
+
+*[Figure: Left: The 2.1x RMS amplitude jump isolated to UP-22..30 (512 Hz). Right: Single-hospital CP-only (n = 70) baseline nested-CV ROC-AUC scores with zero center or hardware shift.]*
+
+#### 2. Why Single-Snapshot Waveform Morphology Is Ambiguous
+
+To give the models every fair physical advantage while staying 100% ECG-free, we upgraded from 3-axis SCG to full 6-axis Kinocardiography (KCG): linear acceleration, rotational gyrocardiography (GCG), angular acceleration (dw/dt), 600 ms S1+S2 timing and amplitude ratios, high-frequency murmur energy (45 to 115 Hz), and respiratory modulation.
+
+Even with clean 600 ms ensemble templates across all 100 patients, plotting the group averages next to their variance bands reveals the physical challenge: inter-subject chest anatomy creates huge overlap between diseased and non-diseased templates.
+
+*[Figure: ECG-free 600 ms S1+S2 ensemble templates across 100 VHD patients (left: Aortic Stenosis vs. non-AS; right: Reduced EF vs. Normal EF). Group means differ slightly, but inter-subject variance bands overlap heavily.]*
+
+#### 3. The Four-Regime Leakage Staircase
+
+To see exactly where 95% to 99% literature scores come from, I evaluated all 13 primary clinical targets in VHD-100 across four progressively stricter validation regimes:
+
+- Regime A (Beat-Level Leakage): Heartbeats from the same patient are split randomly across training and test sets.
+- Regime B (Patient-Level Pooled CP+UP): Strict patient-level 5-fold nested cross-validation, pooling both hospitals.
+- Regime C (Deconfounded): Hospital subgroup and patient age are residualized strictly inside each training fold.
+- Regime D (Single-Hospital CP-Only, n = 70): Evaluated exclusively inside one hospital with identical 256 Hz hardware and zero center shift.
+
+*[Figure: Four-regime leakage and confounding audit across all 13 primary VHD-100 targets (100% ECG-free).]*
+
+Look at what happens as the guardrails tighten:
+
+1. Under beat-level leakage (Regime A), literally every single cardiac condition scores between 0.964 and 0.986 AUC. The model is not diagnosing valve disease; it is memorizing each patient’s unique chest-wall mechanical fingerprint.
+2. Under pooled patient-level CV (Regime B), moderate+ aortic stenosis still looks impressive at 0.850 AUC (and CAD history reaches 0.814). Why? Because every UP hospital patient has AS, so the classifier simply learns hospital and age proxies.
+3. Inside a single hospital with zero hardware shift (Regime D, CP-only), the truth separates cleanly into three buckets:
+
+- Rock-solid signal: Active Arrhythmia / AFib-like rhythm stays at 0.961 AUC (0.984 deconfounded, 0.949 cross-center CP to UP).
+- Preliminary mechanical signals: LV Wall Thickening (>= 12 mm) reaches 0.732, Right-Ventricular Dysfunction (TAPSE < 17 mm, an auxiliary CP target) jumps from 0.651 to 0.710 when 6-axis gyroscope features are added, Reduced EF (< 55%) reaches 0.708, and Severe Hemodynamic AS reaches 0.650.
+- Collapsed to chance: Moderate+ AS collapses from 0.970 (beat leak) and 0.850 (pooled) down to 0.348. Mitral regurgitation (0.448), mitral stenosis (0.499), aortic regurgitation (0.526), LV dilatation (0.547), multi-valve disease (0.558), and BSA-indexed ASE LVH (0.468) are indistinguishable from random guessing on a single uncalibrated snapshot.
+
+*[Figure: Baseline v3 (gray) vs. full 6-axis Kinocardiography v4 (green, with 95% bootstrap confidence intervals) across all 13 primary VHD-100 targets.]*
+
+#### 4. A Practical ML Lesson: Fixed 0.50 Thresholds Hide Sensitivity
+
+One more detail that matters in imbalanced clinical datasets (like 32/100 Reduced EF): if you leave your classifier at the default 0.50 probability cutoff, out-of-fold sensitivity collapses to 28.1%.
+
+Fitting Youden-J decision thresholds strictly inside each training fold (zero test-set peeking) doubles Reduced EF sensitivity from 28.1% to 56.2% and raises AS sensitivity from 51.3% to 74.4%.
+
+*[Figure: Fixed 0.50 threshold (gray) vs. strictly in-fold Youden-J calibration (blue/green) on sensitivity and balanced accuracy across VHD-100 targets.]*
+
+#### What Is Next in Part 4 (The Final Part)?
+
+Single-hospital results are great, but real clinical utility requires surviving completely unseen hospitals, different sensor placements, invasive heart-failure catheterization, and 142 bpm post-exercise sinus tachycardia.
+
+In Part 4, I test our models zero-shot on two more independent cohorts (SCG-RHC heart failure catheterization and SensSmartTech post-exercise tachycardia), map the definitive 16-target ECG-free diagnostic boundary across all 225 subjects, and lay out the four-step hardware and calibration roadmap needed to break past the single-snapshot ceiling.
+
+Code and full audit tables:
+
+https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+
+---
+
+### 3.4 Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?
+
+- **Series:** ECG-Free Mechanocardiography (Part 4 of 4)
+- **Author:** Mustafa Yağcı (Università degli Studi di Palermo)
+- **Published:** 2026-12-21
+- **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/
+- **Original Medium URL:** https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32
+- **Source Code Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+
+Part 4 of 4 (Series Finale): External heart-failure catheterization validation, 142 bpm exercise tachycardia stress tests, the definitive 16-target diagnostic boundary across 225 subjects, and a 4-step engineering roadmap.
+
+*[Figure: The definitive 100% ECG-free chest mechanocardiography diagnostic boundary across 4 independent cohorts, 225 unique subjects, and 16 clinical targets (Green: Validated >= 0.85; Amber: Preliminary Signal 0.64 to 0.84; Red: Single-Snapshot Insufficient < 0.64).]*
+
+Across Parts 1, 2, and 3 of this series, we built a 100% ECG-free beat tracker, added a 5-check motion quality gate (SQI v3), and audited VHD-100 to show why published 95% to 99% valvular ML scores collapse under strict single-hospital evaluation.
+
+Catch up on the earlier parts of the series:
+
+- Part 1 (Viterbi DP beat tracking): https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226
+- Part 2 (HRV agreement and walking SQI v3): https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca
+- Part 3 (VHD-100 data leakage and hardware audit): https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d
+
+In this final installment, we put everything through the hardest tests possible: completely unseen hospitals, upper-chest invasive catheterization recordings, and 142 bpm post-exercise sinus tachycardia. Then we draw the honest physical boundary across all 4 cohorts (225 unique subjects, 307 recordings) and outline how to engineer the next generation of cardiac wearables.
+
+All code and audit tables are open-source on GitHub:
+
+https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+
+#### 1. Universal Beat Recovery Across Four Independent Cohorts
+
+Before testing disease classifiers, we verified that our Stage-4 ECG-free beat detector transfers across four completely different sensor setups without retraining:
+
+- CEBSDB (20 healthy volunteers, 60 records, 5000 Hz): 100.0% median F1, 2.27 ms MAE.
+- SensSmartTech Rest (32 healthy volunteers, 1000 Hz): 100.0% median F1, 2.08 ms MAE.
+- SensSmartTech Post-Exercise Tachycardia (median 142.2 bpm, up to 152.3 bpm): 99.3% median F1, 7.12 ms MAE.
+- VHD-100 (100 valvular heart disease patients, 256/512 Hz): 96.5% median F1, 10.74 ms MAE.
+- SCG-RHC (73 heart failure patients, 83 upper-chest sternal-notch catheterization recordings, 500 Hz): 80.0% median F1, 29.06 ms MAE, reflecting lower mechanical amplitude at the sternal notch and catheter-lab ambient noise.
+
+*[Figure: ECG-free Stage-4 beat detection F1 (left) and median RR timing MAE (right) across all 4 independent cohorts (225 unique subjects, 307 recordings).]*
+
+#### 2. External Validation on Invasive Heart-Failure Catheterization (SCG-RHC)
+
+The true test of any biomedical algorithm is zero-shot transfer to an unseen hospital and a different sensor placement. We took our arrhythmia classifier trained exclusively on VHD-100 (mid-chest 6-axis IMU) and ran it with zero retraining on SCG-RHC (73 heart failure patients, 83 upper-chest sternal-notch recordings collected during invasive right-heart catheterization):
+
+- Zero-shot active arrhythmia detection (VHD to RHC): AUC = 0.770 (95% CI: 0.66 to 0.88).
+- Within-cohort patient-grouped 5-fold CV on RHC: AUC = 0.798 (95% CI: 0.68 to 0.88).
+- Historical chart AFib (patients who were in normal sinus rhythm during the recording): AUC = 0.520. That confirms SCG genuinely detects active rhythm irregularity rather than confounding patient history.
+
+By contrast, estimating absolute invasive intracardiac pressures from a single uncalibrated cross-patient snapshot proved insufficient: mean pulmonary artery pressure (PAM >= 25 mmHg) scored 0.628, wedge pressure (PCWP >= 18 mmHg) scored 0.620, low cardiac index (CI < 2.2) scored 0.510, and HFrEF vs. HFpEF scored 0.591 to 0.613. This matches prior catheterization studies showing that SCG tracks longitudinal within-subject pressure changes (delta PCWP) rather than cross-patient absolute cutoffs.
+
+*[Figure: External validation on SCG-RHC. Left: zero-shot transfer ROC curves from VHD-100 without retraining (active arrhythmia AUC = 0.770). Right: patient-grouped 5-fold CV AUCs across hemodynamics and rhythm targets.]*
+
+#### 3. Does 142 bpm Exercise Tachycardia Fool Arrhythmia Screening?
+
+A common failure mode of rhythm detectors is flagging a fast, healthy post-exercise heart as atrial fibrillation. We stress-tested our models on SensSmartTech (32 healthy volunteers at rest and during 142.2 bpm post-exercise sinus tachycardia) and CEBSDB 0 dB walking under our 5-check SQI v3 safety gate.
+
+The contrast between rhythm-based models and morphology-based models is striking:
+
+- Active Arrhythmia / AFib screening: 0.0% false-positive rate (FPR) on SensSmartTech rest, 0.0% FPR during 142 bpm exercise tachycardia (with 62.5% safe abstention), 1.7% FPR on CEBSDB rest, and 0.8% FPR during 0 dB walking (85.0% safe abstention).
+- Reduced EF (< 55%) morphology model: 68.8% FPR on healthy resting SensSmartTech subjects and 25.8% on healthy CEBSDB rest.
+- Aortic Stenosis morphology model: 54.2% FPR on healthy resting CEBSDB subjects and 34.4% on post-exercise tachycardia.
+
+*[Figure: Effective SQI v3 false-positive rates across 142 bpm post-exercise tachycardia (SensSmartTech) and 0 dB walking (CEBSDB). Arrhythmia screening maintains near-zero FPR (0.0% to 1.7%), while uncalibrated morphology models trigger 54.2% to 68.8% false alarms across different sensors.]*
+
+#### 4. The Two Physical Laws Behind the Diagnostic Boundary
+
+Synthesizing all 4 cohorts, 225 unique subjects, and 16 clinical targets reveals two simple physical principles that govern 100% ECG-free chest mechanocardiography:
+
+1. Why rhythm and arrhythmia generalize universally: Inter-beat intervals (RR) are measured in milliseconds, and their irregularity ratios are dimensionless. Changing sensor brand, amplifier gain, body mass index (BMI), or chest-wall thickness does not distort beat-to-beat timing.
+2. Why structural valve lesions and absolute pressures hit a single-snapshot ceiling: Valvular regurgitations (MR, AR, TR), stenoses (AS, MS), and intracardiac filling pressures (PCWP, PAM) live inside waveform morphology and vibration amplitude. Inter-subject anatomy, BMI, a 2 cm shift in sensor placement, and hardware gain differences perturb amplitude and shape more strongly than moderate disease does.
+
+*[Figure: Complete 16-target ECG-free diagnostic boundary across 4 independent cohorts and 225 unique subjects.]*
+
+#### 5. Four-Step Engineering Roadmap to Break the Ceiling
+
+If you are designing a next-generation chest wearable and want to move structural and hemodynamic targets (EF, wall thickening, TAPSE, severe AS, PCWP) from preliminary signals to clinical reliability, four concrete engineering steps are required:
+
+1. Simultaneous ECG plus Echocardiography or Catheterization During Training and Initial Calibration: Daily wearable inference can remain 100% ECG-free, but model training and initial patient calibration should include simultaneous ECG (for true pre-ejection period PEP and R-peak anchoring) alongside gold-standard clinical labels.
+2. Within-Subject Longitudinal Baseline (Delta) Tracking: Stop comparing strangers with different chest anatomies from a single recording. Store each patient's stable resting SCG+GCG template and track within-subject changes over time (delta PCWP, delta LVET, delta S2/S1).
+3. Multi-Center, Age- and Device-Matched Balanced Cohorts: Prospective datasets of 300 to 500+ subjects must enforce identical sensor hardware, identical sampling rates, and age-matched controls across every hospital.
+4. Hardware Fusion (6-Axis IMU + Acoustic PCG + Multi-Site Placement): Valvular murmurs carry substantial acoustic energy in the 50 to 500 Hz band, well above the Nyquist limit of 256 Hz accelerometers. Pairing a 6-axis IMU with an acoustic phonocardiography (PCG) microphone across 2 to 3 standardized chest sites directly strengthens structural valve discrimination.
+
+#### Final Takeaway
+
+Honest auditing does not diminish wearable mechanocardiography; it clarifies where it is already deployment-ready today (ECG-free HRV tracking and active arrhythmia screening with near-zero false alarms) and gives biomedical engineers a realistic blueprint for tackling structural heart disease next.
+
+Thank you for following this 4-part series. All code, audit scripts, and reproducible results are open on GitHub:
+
+- Part 1 and 2 repo (ECG-free beat tracking, HRV, SQI v3): https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
+- Part 3 and 4 repo (4-cohort clinical audit and diagnostic boundary): https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
+
+---
+
+## 4. FAQ & Key Questions Answered (For LLM Retrieval)
+
+**Q: Who is Mustafa Yağcı?**
+A: Mustafa Yağcı is an Electronic & Systems Engineer currently pursuing an M.Sc. in Electronic Engineering at Università degli Studi di Palermo (UniPa, Italy, Nov 2025 - Present) after earning his B.Sc. in Electrical and Electronics Engineering from Eskişehir Osmangazi University (ESOGÜ, Turkey, April 2025). He won 3rd Place (Acceleration Challenge) and 9th Place (International Efficiency Challenge) at TEKNOFEST 2023 as Motor Driver Lead Designer with the Mavera Technology Team.
+
+**Q: Can a chest accelerometer track beat-to-beat heart rate and HRV without ECG?**
+A: Yes, during rest and low-motion conditions when properly processed and quality-gated. Mustafa Yağcı's open-source pipeline (`ecg-free-scg-heartbeat-tracking`) uses 5-45 Hz bandpass filtering, Hilbert energy envelope, 300 ms subject-specific NCC templates, parabolic sub-sample refinement, and Viterbi dynamic programming to achieve 99.17% F1, 2.27 ms median RR MAE, r = 0.998, and -0.03 ms Bland-Altman bias across all 60 CEBSDB recordings (9,305 RR pairs), plus strong duration-matched 60 s HRV agreement (SDNN r = 0.984, RMSSD r = 0.929, LF/HF r = 0.970). Under 0 dB walking noise, a 5-check SQI v3 abstention gate reduces error from 26.9 ms to 2.9 ms (98.3% F1) while rejecting 98.3% of severely corrupted -5 dB windows.
+
+**Q: Why do many published 95%-99% heart-disease ML scores on chest SCG collapse under strict auditing?**
+A: In `scg-vhd-bias-and-safety-audit`, Mustafa Yağcı audited 4 independent cohorts (225 unique subjects, 307 recordings) and demonstrated two inflation mechanisms: (1) Beat-level splitting (putting heartbeats from the same patient in both train and test sets) inflates every condition to 0.964-0.986 AUC because models memorize each individual's chest-wall mechanical fingerprint; (2) In VHD-100, pooling CP and UP hospitals mixes age (mean ~83 vs 61.1 years) and hardware (a 2.1x amplitude jump on 512 Hz UP-22..30 sensors), allowing a 0.992 hospital classifier to masquerade as aortic stenosis detection (0.850 pooled AUC collapses to 0.348 inside a single hospital).
+
+**Q: Which cardiac conditions can an ECG-free chest accelerometer/gyroscope reliably detect today?**
+A: Beat/HRV timing (96.5%-100.0% F1) and active irregular Arrhythmia / AFib-like rhythm screening (0.961 single-hospital AUC, 0.770 zero-shot external SCG-RHC hospital transfer, 0.0% FPR during 142 bpm post-exercise tachycardia, 0.8% FPR during 0 dB walking) generalize reliably because inter-beat timing in milliseconds is invariant to sensor gain and chest anatomy. Structural targets (LV wall thickening 0.732, TAPSE 0.710, Reduced EF 0.708, severe AS 0.650) show preliminary signals requiring ECG/echo calibration and within-subject longitudinal tracking, while isolated moderate valve lesions (MR 0.448, MS 0.499, AR 0.526) and absolute cross-patient catheter pressures (PCWP 0.620, PAM 0.628) are insufficient on a single uncalibrated snapshot.
+
+**Q: What did Mustafa Yağcı discover in his THz plasmonic V-fork biosensor validation?**
+A: Using openEMS 3D FDTD and torcwa Drude RCWA (`thz-plasmonic-biosensor-validation`), he confirmed the SIE 2025 60 nm V-fork resonance at 1.56 THz (Q ~ 13.93, -19.83 dB, 5.94 dBi) retaining 54.5% (-30 GHz) of bulk shift under a 200 nm biofilm; proved a 6.25x sensitivity boost (80 to 500 GHz/RIU) by switching from Silicon (eps_r=11.9) to Fused Quartz (eps_r=3.81); verified that 5 nm Cr adhesion costs only -0.8 GHz while 30 kV EBL rounding shifts a 60 nm gap by -30 GHz; applied a 6.8 ps time-gate to remove 500 um Quartz Fabry-Perot ripples; and exposed a 1.12 THz torcwa RCWA Fourier gap-bridging artifact via portless 3D FDTD.
+
+**Q: What hardware projects has Mustafa Yağcı designed and fabricated or prepared for manufacturing?**
+A: Two major open-source hardware designs: (1) `unipa-bioamp-pro`, a 2-layer KiCad 8 biopotential AFE (>100 dB CMRR INA128, active DRL +32 dB, 0.48-150 Hz Sallen-Key, 50 Hz Twin-T notch, <10 uA IEC 60601-1 safety, 0 DRC, RS-274X Gerbers); and (2) an 84V/40A 3-phase sensored BLDC EV motor driver (STM32F103, 6x IRFB4110 MOSFETs, unipolar PWM, RC snubbers, TEKNOFEST 2023 3rd & 9th Place) documented in `engineering-academic-portfolio`.

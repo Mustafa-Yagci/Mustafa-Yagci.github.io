@@ -1,0 +1,36 @@
+# Mustafa Yağcı
+
+> Electronic & Systems Engineer (M.Sc. Student in Electronic Engineering at Università degli Studi di Palermo, Italy; B.Sc. Graduate from Eskişehir Osmangazi University, Turkey; TEKNOFEST 2023 3rd & 9th Place). Research and open-source engineering spanning ECG-free biomedical DSP (SCG/GCG mechanocardiography), Terahertz plasmonic biosensors (openEMS 3D FDTD and torcwa RCWA), passive Wi-Fi CSI/RSSI RF sensing, precision biopotential analog front-ends (KiCad 8), and power electronics.
+
+## Flagship Research Repositories
+
+- [scg-vhd-bias-and-safety-audit](https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit): Zero-leakage 4-cohort (225 unique subjects, 307 recordings) diagnostic boundary audit for 100% ECG-free chest mechanocardiography (SCG+GCG) across CEBSDB, VHD-100, SCG-RHC heart-failure catheterization, and SensSmartTech 142.2 bpm exercise tachycardia. Includes 8-page IEEE PDF.
+- [ecg-free-scg-heartbeat-tracking](https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking): 100% ECG-free SCG beat-to-beat RR tracking (2.27 ms median MAE, 99.17% F1, r=0.998 across 60 CEBSDB records and 9,305 RR pairs), duration-matched 60 s HRV agreement, and 5-check SQI v3 walking noise abstention gate. Includes 6-page IEEE PDF.
+- [thz-plasmonic-biosensor-validation](https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation): Independent 3D FDTD (openEMS) and Drude RCWA (torcwa) validation of perforated THz V-fork nanoantennas, proving 6.25x Fused Quartz sensitivity gain (80 to 500 GHz/RIU), 6.8 ps Fabry-Perot time-gating, 30 kV EBL tolerances, and 4,624-element PoliFAB GDSII layout. Includes 4-page IEEE PDF.
+
+## Engineering & Hardware Projects
+
+- [wifi-sensing-radar](https://github.com/Mustafa-Yagci/wifi-sensing-radar): Local-first passive Wi-Fi motion sensing radar and 52-subcarrier ESP32 CSI pipeline with Hampel outlier filtering (W=5, 3xMAD), dual-rate adaptive baseline calibration, Frobenius L2 CSI normalization, rolling Welch PSD, and FastAPI + React 19 monitor.
+- [unipa-bioamp-pro](https://github.com/Mustafa-Yagci/unipa-bioamp-pro): Open-source KiCad 8 precision biopotential Analog Front-End (AFE) for ECG/EMG/EEG/EOG with >100 dB CMRR (INA128), active Driven Right Leg (DRL) loop (+32 dB), 0.48-150 Hz Sallen-Key filters, Twin-T 50 Hz notch (> -40 dB), IEC 60601-1 safety limiting (<10 uA), 24 pages of engineering reports, and RS-274X Gerbers.
+- [engineering-academic-portfolio](https://github.com/Mustafa-Yagci/engineering-academic-portfolio): Reproducible archive (94 files, ~50 MB) spanning ESOGU B.Sc. and UniPa M.Sc.: 84V/40A 3-phase BLDC motor driver capstone thesis (56p PDF, TEKNOFEST 2023 3rd & 9th Place), 65p SMPS Buck/Boost PSIM study, and 65p LabVIEW 16-bit SAR ADC testing suite (49 VIs).
+
+## Technical Articles (Open Access HTML & Medium)
+
+- [Part 1: Can a Chest Accelerometer Track Every Heartbeat Without ECG?](https://mustafa-yagci.github.io/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/): Open HTML mirror ([Medium original](https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226)). CEBSDB annotation audit, 5-stage classical DSP pipeline, and Viterbi dynamic programming.
+- [Part 2: ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain](https://mustafa-yagci.github.io/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/): Open HTML mirror ([Medium original](https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca)). Pooled Bland-Altman audit (9,305 beats), duration-matched 60 s HRV, and 5-check SQI v3 walking gate.
+- [Part 3: Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing](https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/): Open HTML mirror ([Medium original](https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d)). Three raw VHD-100 MATLAB bugs, 2.1x 512 Hz amplitude jump, 0.992 hospital confound, and four-regime leakage staircase.
+- [Part 4: Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?](https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/): Open HTML mirror ([Medium original](https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32)). Zero-shot SCG-RHC catheterization validation, 142 bpm exercise tachycardia test, 16-target boundary across 225 subjects, and 4-step roadmap.
+
+## Machine-Readable Resources
+
+- [llms-full.txt](https://mustafa-yagci.github.io/llms-full.txt): Complete Markdown knowledge base containing full repository specifications, verified metrics, limitations, FAQ, and full clean text of all 4 technical articles.
+- [sitemap.xml](https://mustafa-yagci.github.io/sitemap.xml): XML sitemap of all HTML pages and LLM index resources.
+- [robots.txt](https://mustafa-yagci.github.io/robots.txt): Crawler policy explicitly welcoming standard search and AI retrieval crawlers.
+
+## Contact & Profiles
+
+- Website: https://mustafa-yagci.github.io/
+- GitHub: https://github.com/Mustafa-Yagci
+- Medium: https://medium.com/@mrmustafayagci
+- LinkedIn: https://linkedin.com/in/-mustafa-yagci
+- Email: mrmustafayagci@gmail.com

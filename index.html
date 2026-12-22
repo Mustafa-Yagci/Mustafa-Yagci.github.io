@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mustafa Yağcı | Electronic &amp; Systems Engineer: Biomedical DSP, THz EM, RF Sensing &amp; Hardware</title>
+  <meta name="description" content="Open-access engineering research index of Mustafa Yağcı (M.Sc. UniPa, B.Sc. ESOGÜ): ECG-free SCG/GCG mechanocardiography, THz plasmonic biosensors (openEMS/torcwa), Wi-Fi CSI sensing, KiCad 8 BioAmp AFE, and power electronics.">
+  <meta name="author" content="Mustafa Yağcı">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mustafa-yagci.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mustafa Yağcı | Electronic &amp; Systems Engineer">
+  <meta property="og:description" content="Verified engineering repositories, IEEE technical papers, open-access articles, and machine-readable LLM indexes (llms.txt / llms-full.txt).">
+  <meta property="og:url" content="https://mustafa-yagci.github.io/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://mustafa-yagci.github.io/#person",
+      "name": "Mustafa Yağcı",
+      "alternateName": "Mustafa Yagci",
+      "url": "https://mustafa-yagci.github.io/",
+      "email": "mailto:mrmustafayagci@gmail.com",
+      "jobTitle": "Electronic & Systems Engineer | M.Sc. Student in Electronic Engineering",
+      "description": "Electronic and Systems Engineer focusing on ECG-free biomedical DSP (SCG/GCG mechanocardiography), Terahertz plasmonic biosensors (openEMS 3D FDTD and torcwa RCWA), passive Wi-Fi CSI/RSSI RF sensing, precision biopotential AFE PCB design, and power electronics.",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Università degli Studi di Palermo (UniPa)",
+        "url": "https://www.unipa.it"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Eskişehir Osmangazi University (ESOGÜ)",
+        "url": "https://www.ogu.edu.tr"
+      },
+      "award": [
+        "TEKNOFEST 2023 3rd Place - Acceleration Challenge (Mavera Technology Team, Motor Driver Lead Designer)",
+        "TÜBİTAK / TEKNOFEST 2023 9th Place - International Efficiency Challenge Electric Vehicle (Mavera Technology Team)"
+      ],
+      "sameAs": [
+        "https://github.com/Mustafa-Yagci",
+        "https://medium.com/@mrmustafayagci",
+        "https://linkedin.com/in/-mustafa-yagci"
+      ],
+      "knowsAbout": [
+        "Seismocardiography (SCG)",
+        "Gyrocardiography (GCG)",
+        "Biomedical Digital Signal Processing",
+        "Viterbi Dynamic Programming",
+        "Heart Rate Variability (HRV)",
+        "Terahertz Plasmonic Biosensors",
+        "3D FDTD (openEMS)",
+        "RCWA (torcwa)",
+        "Electron-Beam Lithography GDSII",
+        "Wi-Fi Sensing and CSI Radar",
+        "Biopotential Analog Front-End (AFE) PCB Design",
+        "Power Electronics and BLDC Motor Drivers"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mustafa-yagci.github.io/#website",
+      "url": "https://mustafa-yagci.github.io/",
+      "name": "Mustafa Yağcı - Engineering Research, Open Hardware & Technical Index",
+      "description": "Open-access, AI-crawler-friendly research portfolio, verified quantitative engineering benchmarks, and full technical articles by Mustafa Yağcı.",
+      "publisher": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#ecg-free-scg-heartbeat-tracking",
+      "name": "ecg-free-scg-heartbeat-tracking",
+      "description": "100% ECG-free seismocardiography beat-to-beat RR tracking (2.27 ms median MAE, 99.17% F1, r=0.998), duration-matched 60 s HRV agreement, and 5-check SQI v3 walking noise abstention gate audited across all 60 CEBSDB records and 20 walking recordings.",
+      "codeRepository": "https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking",
+      "url": "https://mustafa-yagci.github.io/#ecg-free-scg-heartbeat-tracking",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#scg-vhd-bias-and-safety-audit",
+      "name": "scg-vhd-bias-and-safety-audit",
+      "description": "Zero-leakage 4-cohort (225 unique subjects, 307 recordings) diagnostic boundary audit for 100% ECG-free chest mechanocardiography (SCG+GCG) across CEBSDB, VHD-100, SCG-RHC heart-failure catheterization, and SensSmartTech 142 bpm post-exercise tachycardia.",
+      "codeRepository": "https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit",
+      "url": "https://mustafa-yagci.github.io/#scg-vhd-bias-and-safety-audit",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#thz-plasmonic-biosensor",
+      "name": "thz-plasmonic-biosensor-validation",
+      "description": "Independent 3D FDTD (openEMS) and Drude RCWA (torcwa) validation of perforated THz plasmonic V-fork nanoantennas, proving 6.25x Fused Quartz sensitivity gain (80 to 500 GHz/RIU), 6.8 ps Fabry-Perot time-gating, 30 kV EBL tolerances, and automated PoliFAB GDSII layout.",
+      "codeRepository": "https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation",
+      "url": "https://mustafa-yagci.github.io/#thz-plasmonic-biosensor",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#wifi-sensing-radar",
+      "name": "wifi-sensing-radar",
+      "description": "Local-first passive Wi-Fi motion sensing radar and 52-subcarrier ESP32 CSI research pipeline with Hampel outlier filtering (W=5, 3xMAD), dual-rate adaptive baseline calibration, Frobenius L2 CSI normalization, rolling Welch PSD, and FastAPI + React 19 live monitor.",
+      "codeRepository": "https://github.com/Mustafa-Yagci/wifi-sensing-radar",
+      "url": "https://mustafa-yagci.github.io/#wifi-sensing-radar",
+      "programmingLanguage": [
+        "Python",
+        "TypeScript"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#unipa-bioamp-pro",
+      "name": "unipa-bioamp-pro",
+      "description": "Open-source KiCad 8 precision biopotential Analog Front-End (AFE) for ECG, EMG, EEG, and EOG with >100 dB CMRR (INA128), active Driven Right Leg (DRL) suppression (+32 dB), 0.48-150 Hz Sallen-Key filters, Twin-T 50 Hz notch (> -40 dB), IEC 60601-1 current limiting (<10 uA), and RS-274X Gerbers.",
+      "codeRepository": "https://github.com/Mustafa-Yagci/unipa-bioamp-pro",
+      "url": "https://mustafa-yagci.github.io/#unipa-bioamp-pro",
+      "programmingLanguage": [
+        "KiCad",
+        "Python"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mustafa-yagci.github.io/#academic-portfolio",
+      "name": "engineering-academic-portfolio",
+      "description": "Reproducible academic archive (94 files, ~50 MB) spanning B.Sc. (ESOGU, Apr 2025) and ongoing M.Sc. (UniPa, Nov 2025-Present): 84V/40A 3-phase BLDC motor driver capstone thesis (TEKNOFEST 2023 3rd and 9th Place), 65-page SMPS PSIM study, and 65-page 16-bit SAR ADC LabVIEW DAQ suite (49 VIs).",
+      "codeRepository": "https://github.com/Mustafa-Yagci/engineering-academic-portfolio",
+      "url": "https://mustafa-yagci.github.io/#academic-portfolio",
+      "programmingLanguage": [
+        "Verilog",
+        "MATLAB",
+        "LabVIEW"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://mustafa-yagci.github.io/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/#article",
+      "headline": "Can a Chest Accelerometer Track Every Heartbeat Without ECG?",
+      "description": "Part 1 of 4: Uncovering a 286-441 ms reference annotation offset in CEBSDB, building a 5-stage classical DSP pipeline in Python, and applying parabolic sub-sample refinement plus Viterbi dynamic programming to cut median RR error from 30.62 ms to 2.27 ms (99.17% F1) across all 60 recordings.",
+      "url": "https://mustafa-yagci.github.io/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/",
+      "sameAs": "https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226",
+      "datePublished": "2026-12-21T22:23:33Z",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://mustafa-yagci.github.io/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/#article",
+      "headline": "ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain",
+      "description": "Part 2 of 4: Pooled Bland-Altman audit across 9,305 heartbeats (-0.03 ms bias, 95% LoA [-15.1, +15.0] ms), strictly duration-matched 60 s HRV agreement (SDNN r=0.984, RMSSD r=0.929, LF/HF r=0.970), and a 5-check Signal Quality Index (SQI v3) cutting 0 dB walking error from 26.9 ms to 2.9 ms.",
+      "url": "https://mustafa-yagci.github.io/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/",
+      "sameAs": "https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca",
+      "datePublished": "2026-12-21T22:54:27Z",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/#article",
+      "headline": "Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing",
+      "description": "Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.",
+      "url": "https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/",
+      "sameAs": "https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d",
+      "datePublished": "2026-12-21T23:11:43Z",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/#article",
+      "headline": "Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?",
+      "description": "Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.",
+      "url": "https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/",
+      "sameAs": "https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32",
+      "datePublished": "2026-12-21T23:18:13Z",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://mustafa-yagci.github.io/#person"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">Mustafa Yağcı</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#articles">Articles</a>
+        <a href="#background">Background</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+        <a class="nav-pill" href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Introduction">
+      <p class="hero-eyebrow">Electronic &amp; Systems Engineering Research Index</p>
+      <h1>Mustafa Yağcı</h1>
+      <p class="hero-subtitle">
+        M.Sc. Student in Electronic Engineering at Università degli Studi di Palermo (UniPa) and B.Sc. Graduate of Eskişehir Osmangazi University (ESOGÜ). I build and audit reproducible systems across <strong>ECG-free biomedical DSP (SCG/GCG)</strong>, <strong>Terahertz plasmonic electromagnetics</strong>, <strong>passive Wi-Fi RF sensing</strong>, <strong>low-noise biopotential analog front-ends</strong>, and <strong>power electronics</strong>.
+      </p>
+
+      <ul class="hero-meta">
+        <li><strong>Affiliation:</strong> Dept. of Engineering, UniPa (Nov 2025 - Present)</li>
+        <li><strong>Location:</strong> Palermo, Italy</li>
+        <li><strong>Honors:</strong> TEKNOFEST 2023 3rd &amp; 9th Place (Mavera EV)</li>
+        <li><strong>Contact:</strong> <a href="mailto:mrmustafayagci@gmail.com">mrmustafayagci@gmail.com</a></li>
+      </ul>
+
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#projects">Browse Research Projects</a>
+        <a class="btn" href="#articles">Read 4-Part SCG Series</a>
+        <a class="btn" href="https://github.com/Mustafa-Yagci">GitHub (@Mustafa-Yagci)</a>
+        <a class="btn" href="https://medium.com/@mrmustafayagci">Medium</a>
+        <a class="btn" href="https://linkedin.com/in/-mustafa-yagci">LinkedIn</a>
+      </div>
+
+      <div class="graticule-strip" aria-hidden="true">
+        <svg viewBox="0 0 880 46" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+          <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+            <line x1="0" y1="23" x2="880" y2="23"/>
+            <line x1="110" y1="4" x2="110" y2="42"/>
+            <line x1="220" y1="4" x2="220" y2="42"/>
+            <line x1="330" y1="4" x2="330" y2="42"/>
+            <line x1="440" y1="4" x2="440" y2="42"/>
+            <line x1="550" y1="4" x2="550" y2="42"/>
+            <line x1="660" y1="4" x2="660" y2="42"/>
+            <line x1="770" y1="4" x2="770" y2="42"/>
+          </g>
+          <path d="M0,23 L78,23 L88,21 L95,25 L103,8 L111,38 L119,15 L126,28 L134,22 L175,23 L184,18 L191,27 L198,21 L206,23 L325,23 L334,20 L341,26 L349,6 L357,39 L365,14 L373,29 L381,22 L422,23 L431,18 L438,27 L445,22 L565,23 L574,20 L581,26 L589,7 L597,38 L605,15 L613,28 L621,22 L662,23 L671,19 L678,27 L686,22 L805,23 L814,20 L821,26 L829,8 L837,37 L845,16 L853,27 L861,23 L880,23" stroke="var(--accent-signal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M0,33 C140,33 210,32 280,31 C330,30 352,11 372,11 C392,11 414,30 464,31 C560,32 690,33 880,33" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.75"/>
+        </svg>
+        <div class="graticule-caption">
+          <span>CH1: SCG S1/S2 5-45 Hz (2.27 ms RR MAE, 99.17% F1)</span>
+          <span>CH2: THz V-Fork Resonance (1.56 THz, Q=13.93, 500 GHz/RIU Quartz)</span>
+        </div>
+      </div>
+
+      <aside class="crawler-box" aria-label="For AI Agents and Crawlers">
+        <div>
+          <p class="crawler-box-title">For AI Agents &amp; Crawlers</p>
+          <p>Zero-JS semantic HTML5 site with full open-access article mirrors, structured JSON-LD, and clean Markdown indexes.</p>
+        </div>
+        <div class="crawler-links">
+          <a class="mono-chip" href="/llms.txt">/llms.txt</a>
+          <a class="mono-chip" href="/llms-full.txt">/llms-full.txt</a>
+          <a class="mono-chip" href="/sitemap.xml">/sitemap.xml</a>
+          <a class="mono-chip" href="/robots.txt">/robots.txt</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-block" id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">Research &amp; Engineering Projects</h2>
+        <span class="section-note">6 public repositories, newest to oldest</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" id="scg-vhd-bias-and-safety-audit">
+          <div class="project-card-top">
+            <span class="project-domain">Clinical Biomedical DSP &amp; ML Audit</span>
+            <span class="project-date">Dec 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">ECG-Free Chest Mechanocardiography: 4-Cohort Diagnostic Boundary &amp; Bias Audit</a></h3>
+          <p class="project-summary">
+            Zero-leakage clinical audit across 4 independent open-access cohorts (CEBSDB, VHD-100, SCG-RHC heart-failure catheterization, and SensSmartTech 142.2 bpm exercise tachycardia) totaling 225 unique subjects and 307 recordings. Exposes 3 raw MATLAB hardware/polarity bugs in VHD-100, proves how beat-level leakage and hospital confounding (AUC 0.992) inflate valvular ML claims, and maps the honest 16-target ECG-free diagnostic boundary.
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">0.961 / 0.770 AUC</span>
+              <span class="metric-lbl">Active Arrhythmia (single-hospital / zero-shot RHC)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">0.0% / 0.8% FPR</span>
+              <span class="metric-lbl">False alarms (142 bpm tachycardia / 0 dB walking)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">225 subjects / 307 rec</span>
+              <span class="metric-lbl">4 cohorts audited with 100% ECG-free inference</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> Python, SciPy, scikit-learn (Nested 5-Fold CV, In-Fold Youden-J), WFDB / PhysioNet, 6-axis SCG+GCG Kinocardiography</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">IEEE 8-Page Paper (PDF)</a>
+            <a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Article Part 3</a>
+            <a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Article Part 4</a>
+          </div>
+        </article>
+
+        <article class="project-card" id="ecg-free-scg-heartbeat-tracking">
+          <div class="project-card-top">
+            <span class="project-domain">Wearable Signal Processing &amp; SQI</span>
+            <span class="project-date">Dec 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">ECG-Free Heartbeat Tracking from Seismocardiography (Viterbi DP &amp; SQI v3)</a></h3>
+          <p class="project-summary">
+            Transparent, zero-neural-network, 100% ECG-free SCG beat-to-beat RR interval tracker combining 5-45 Hz zero-phase Butterworth filtering, Hilbert energy envelope, subject-specific 300 ms NCC template matching, 3-point parabolic sub-sample refinement, and Viterbi dynamic programming to eliminate S1/S2 ping-pong jumping. Audited on all 60 CEBSDB records (9,305 RR pairs) and 20 real walking noise recordings.
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">2.27 ms MAE / 99.17% F1</span>
+              <span class="metric-lbl">All 60 CEBSDB records (r=0.998, -0.03 ms bias)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">SDNN r=0.984 (1.8%)</span>
+              <span class="metric-lbl">Duration-matched 60 s HRV (RMSSD r=0.929, LF/HF r=0.970)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">26.9 -&gt; 2.9 ms</span>
+              <span class="metric-lbl">0 dB walking error cut by 5-check SQI v3 (98.3% F1)</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> Python, NumPy, SciPy, Viterbi Dynamic Programming, Bland-Altman &amp; Welch HRV Analysis, Multi-Cue SQI v3</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf">IEEE 6-Page Paper (PDF)</a>
+            <a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Article Part 1</a>
+            <a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Article Part 2</a>
+          </div>
+        </article>
+
+        <article class="project-card" id="thz-plasmonic-biosensor">
+          <div class="project-card-top">
+            <span class="project-domain">Computational Electromagnetics &amp; Nanophotonics</span>
+            <span class="project-date">Nov - Dec 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation">THz Plasmonic V-Fork Biosensors: Full-Wave Validation, Substrate Optimization &amp; GDSII</a></h3>
+          <p class="project-summary">
+            Independent cross-solver validation (openEMS 3D FDTD and torcwa Drude RCWA) of the SIE 2025 multi-hole THz V-fork biosensor (60 nm nanogap on Si+Au) alongside controlled substrate ablations, cleanroom fabrication guardrails (5 nm Cr adhesion, 30 kV EBL corner rounding, 200 nm biofilm, 500 um Quartz Fabry-Perot time-gating), solver-artifact auditing, and automated 4,624-element PoliFAB GDSII mask synthesis.
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">1.56 THz (Q = 13.93)</span>
+              <span class="metric-lbl">SIE 2025 baseline (-19.83 dB, 5.94 dBi directivity)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">6.25x (80 -&gt; 500 GHz/RIU)</span>
+              <span class="metric-lbl">Sensitivity gain switching Silicon to Fused Quartz</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">-0.8 GHz / 6.8 ps</span>
+              <span class="metric-lbl">5 nm Cr shift / Quartz Fabry-Perot time-gate</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> openEMS (3D FDTD), torcwa (Drude RCWA), gdstk (EBL GDSII), Shapely, Python, NumPy, SciPy</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation/releases/download/v1.0.0/Full_Wave_Validation__Substrate_Optimization__and_Fabrication_Assessment_of_THz_Plasmonic_V_Fork_Biosensors.pdf">IEEE 4-Page Paper (PDF)</a>
+          </div>
+        </article>
+
+        <article class="project-card" id="wifi-sensing-radar">
+          <div class="project-card-top">
+            <span class="project-domain">RF Sensing &amp; Real-Time Telemetry</span>
+            <span class="project-date">Oct 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/wifi-sensing-radar">Wi-Fi Motion Sensing &amp; 52-Subcarrier CSI Radar</a></h3>
+          <p class="project-summary">
+            Local-first, privacy-preserving passive wireless sensing instrument for Windows and ESP32. Combines native Windows WLAN API multi-link RSSI (~9.2 Hz locked via active TrafficPacer) and 52-subcarrier ESP32 CSI extraction with a V2 stability engine (Hampel outlier filtering, dual-rate adaptive baseline, Frobenius L2 AGC normalization, rolling Welch PSD) and explicit physics-honest Fresnel ellipsoid reporting.
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">52 Subcarriers / ~9.2 Hz</span>
+              <span class="metric-lbl">ESP32 CSI waterfall + Windows multi-link RSSI</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">W=5, 3xMAD Hampel</span>
+              <span class="metric-lbl">Dual-rate EMA baseline + 0.1-4.0 Hz Welch PSD</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">50/50 + 7/7 CI Tests</span>
+              <span class="metric-lbl">Verified Python pytest &amp; React 19 frontend suites</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> Python 3.10+, FastAPI, WebSockets, SQLite (aiosqlite), ctypes (wlanapi.dll), ESP32 CSI, React 19, Three.js</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/wifi-sensing-radar">GitHub Repository</a>
+          </div>
+        </article>
+
+        <article class="project-card" id="unipa-bioamp-pro">
+          <div class="project-card-top">
+            <span class="project-domain">Mixed-Signal PCB &amp; Analog Instrumentation</span>
+            <span class="project-date">Oct 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/unipa-bioamp-pro">UniPa BioAmp Pro: Precision Biopotential Analog Front-End (KiCad 8)</a></h3>
+          <p class="project-summary">
+            Laboratory-grade open-source biopotential AFE for ECG, EMG, EEG, and EOG engineered in KiCad 8 with zero ERC/DRC errors. Pairs a laser-trimmed INA128/AD620 instrumentation preamplifier (Av1 = 10x), closed-loop Driven Right Leg (DRL) active common-mode suppression (+32 dB, IEC 60601-1 100 kOhm safety limiter), 2nd-order Sallen-Key bandpass filters (0.48-150 Hz), active Twin-T 50 Hz notch, and production RS-274X Gerbers.
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">&gt;100 dB CMRR (+32 dB DRL)</span>
+              <span class="metric-lbl">INA128 + active DRL loop (&gt;130 dB system)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">1000x (+60 dB) / 0.48-150 Hz</span>
+              <span class="metric-lbl">Diagnostic bandwidth + &gt;-40 dB 50 Hz notch</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">&lt;10 uA / 0 DRC</span>
+              <span class="metric-lbl">IEC 60601-1 leakage compliant, 24p design reports</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> KiCad 8.0, INA128 / AD620, TL072 / OPA2340, 2-Layer Solid-GND + Active Guard PCB, RS-274X Gerbers, Python Verification</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/unipa-bioamp-pro">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/unipa-bioamp-pro/tree/main/docs">24-Page Engineering Docs</a>
+            <a href="https://github.com/Mustafa-Yagci/unipa-bioamp-pro/tree/main/gerbers">RS-274X Gerbers</a>
+          </div>
+        </article>
+
+        <article class="project-card" id="academic-portfolio">
+          <div class="project-card-top">
+            <span class="project-domain">Power Electronics, FPGA &amp; Automated DAQ</span>
+            <span class="project-date">2021 - 2026</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio">Engineering Academic Portfolio &amp; 84V/40A BLDC Motor Driver Thesis</a></h3>
+          <p class="project-summary">
+            Reproducible archive of 94 engineering artifacts (~50 MB) across B.Sc. (ESOGÜ, graduated Apr 2025) and ongoing M.Sc. (UniPa, Nov 2025 - Present). Includes the 56-page B.Sc. capstone thesis on an 84V/40A 3-phase sensored BLDC EV motor driver (STM32F103, 6x IRFB4110 MOSFETs, unipolar PWM, TEKNOFEST 2023 3rd &amp; 9th Place), a 65-page SMPS Buck/Boost PSIM study, and a 65-page LabVIEW 16-bit SAR ADC dynamic testing suite (49 custom VIs).
+          </p>
+          <div class="metric-strip">
+            <div class="metric-cell">
+              <span class="metric-val">84V / 40A BLDC Inverter</span>
+              <span class="metric-lbl">STM32F103 + 6x IRFB4110, 56p capstone thesis</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">TEKNOFEST 2023 3rd &amp; 9th</span>
+              <span class="metric-lbl">Acceleration &amp; Efficiency Challenge (Mavera EV)</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-val">94 Artifacts / 49 VIs</span>
+              <span class="metric-lbl">65p SMPS study + 65p 16-bit SAR ADC DAQ suite</span>
+            </div>
+          </div>
+          <p class="tech-stack"><strong>Stack:</strong> STM32F103 (C), PSIM, LTspice, Xilinx Vivado/ISE (Verilog/VHDL), MATLAB/Simulink, LabVIEW, Siemens TIA Portal V17</p>
+          <div class="card-actions">
+            <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf">BLDC Thesis Report (56p PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="articles" aria-labelledby="articles-heading">
+      <div class="section-header">
+        <h2 id="articles-heading">Technical Articles (Open-Access HTML &amp; Medium)</h2>
+        <span class="section-note">4-part ECG-free SCG/GCG series, published Dec 2026</span>
+      </div>
+
+      <div class="article-list">
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Part 1 of 4</span>
+            <span>Published 2026-12-21</span>
+            <span>Repo: ecg-free-scg-heartbeat-tracking</span>
+          </div>
+          <h3><a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></h3>
+          <p>Part 1 of 4: Uncovering a 286-441 ms reference annotation offset in CEBSDB, building a 5-stage classical DSP pipeline in Python, and applying parabolic sub-sample refinement plus Viterbi dynamic programming to cut median RR error from 30.62 ms to 2.27 ms (99.17% F1) across all 60 recordings.</p>
+          <div class="article-links">
+            <a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Read Open-Access HTML</a>
+            <a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226" rel="noopener">Original on Medium</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf">IEEE Paper (PDF)</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Part 2 of 4</span>
+            <span>Published 2026-12-21</span>
+            <span>Repo: ecg-free-scg-heartbeat-tracking</span>
+          </div>
+          <h3><a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></h3>
+          <p>Part 2 of 4: Pooled Bland-Altman audit across 9,305 heartbeats (-0.03 ms bias, 95% LoA [-15.1, +15.0] ms), strictly duration-matched 60 s HRV agreement (SDNN r=0.984, RMSSD r=0.929, LF/HF r=0.970), and a 5-check Signal Quality Index (SQI v3) cutting 0 dB walking error from 26.9 ms to 2.9 ms.</p>
+          <div class="article-links">
+            <a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Read Open-Access HTML</a>
+            <a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca" rel="noopener">Original on Medium</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf">IEEE Paper (PDF)</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Part 3 of 4</span>
+            <span>Published 2026-12-21</span>
+            <span>Repo: scg-vhd-bias-and-safety-audit</span>
+          </div>
+          <h3><a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</a></h3>
+          <p>Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.</p>
+          <div class="article-links">
+            <a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Read Open-Access HTML</a>
+            <a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d" rel="noopener">Original on Medium</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">IEEE Paper (PDF)</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Part 4 of 4</span>
+            <span>Published 2026-12-21</span>
+            <span>Repo: scg-vhd-bias-and-safety-audit</span>
+          </div>
+          <h3><a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</a></h3>
+          <p>Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.</p>
+          <div class="article-links">
+            <a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Read Open-Access HTML</a>
+            <a href="https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32" rel="noopener">Original on Medium</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">GitHub Repository</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">IEEE Paper (PDF)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="background" aria-labelledby="background-heading">
+      <div class="section-header">
+        <h2 id="background-heading">Education, Honors &amp; Verification Standards</h2>
+        <span class="section-note">Verified academic &amp; competition record</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Institution / Competition</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nov 2025 - Present</strong></td>
+            <td>Università degli Studi di Palermo (UniPa), Italy</td>
+            <td>M.Sc. Student in Electronic Engineering (Ongoing). Research in biomedical mechanocardiography (SCG/GCG), THz plasmonic biosensors, switched-mode power electronics, and automated LabVIEW ADC characterization.</td>
+          </tr>
+          <tr>
+            <td><strong>2021 - Apr 2025</strong></td>
+            <td>Eskişehir Osmangazi University (ESOGÜ), Turkey</td>
+            <td>B.Sc. in Electrical and Electronics Engineering (Graduated April 2025). Capstone thesis: Design and Implementation of an 84V / 40A 3-Phase Sensored BLDC Motor Driver (IEC 60950-1, IPC-9252, IPC-6012, IEC 60309, TS EN 61029-1).</td>
+          </tr>
+          <tr>
+            <td><strong>2023</strong></td>
+            <td>TEKNOFEST / TÜBİTAK Electric Vehicle Competitions</td>
+            <td>3rd Place Nationwide in Acceleration Challenge and 9th Place in International Efficiency Challenge with Mavera Technology Team (Motor Driver Lead Designer &amp; Motor Drive Mentor).</td>
+          </tr>
+          <tr>
+            <td><strong>Active</strong></td>
+            <td>Technical Book Reviewer</td>
+            <td>Active technical reviewer in FPGA and Digital Design.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Mustafa Yağcı. Static semantic HTML5, zero JS frameworks, open for search and AI retrieval.</span>
+      <div class="footer-links">
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="/robots.txt">robots.txt</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+        <a href="https://medium.com/@mrmustafayagci">Medium</a>
+        <a href="https://linkedin.com/in/-mustafa-yagci">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
