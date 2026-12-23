@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A) | Mustafa Yağcı</title>
+  <meta name="description" content="56-page B.Sc. Capstone Graduation Thesis Report (ESOGÜ, June 2024): 84V/40A 3-phase sensored BLDC EV motor driver with STM32F103, 6x IRFB4110 MOSFETs, Independent Unipolar PWM, RC snubbers, and TEKNOFEST 2023 3rd &amp; 9th Place awards.">
+  <meta name="author" content="Mustafa Yağcı">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A) - B.Sc. Thesis Report (56p PDF)">
+  <meta property="og:description" content="Complete hardware architecture, power loss modeling, RC snubber design, STM32F103 unipolar PWM firmware, international compliance standards, and EV validation of an 84V/40A 3-phase BLDC motor driver.">
+  <meta property="og:url" content="https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/">
+  <meta property="article:published_time" content="2024-06-01T00:00:00Z">
+  <meta property="article:author" content="Mustafa Yağcı">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/#article",
+  "headline": "Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A)",
+  "alternativeHeadline": "B.Sc. Capstone Graduation Thesis Report (56 Pages) & Defense Presentation (25 Slides)",
+  "description": "End-to-end design, PSIM simulation, 2-layer PCB fabrication, STM32F103 unipolar PWM firmware, RC snubber protection, and electric vehicle road testing of an 84V/40A 3-phase sensored BLDC motor driver (TEKNOFEST 2023 3rd Place Acceleration & 9th Place Efficiency).",
+  "url": "https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/",
+  "mainEntityOfPage": "https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/",
+  "sameAs": "https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf",
+  "datePublished": "2024-06-01",
+  "dateModified": "2026-12-23",
+  "inLanguage": ["en", "tr"],
+  "keywords": "BLDC motor driver, 84V 40A inverter, STM32F103, IRFB4110 MOSFET, Independent Unipolar PWM, RC snubber, Hall effect commutation, electric vehicle, TEKNOFEST 2023, power electronics",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://mustafa-yagci.github.io/#person",
+      "name": "Mustafa Yağcı",
+      "alternateName": "Mustafa Yagci",
+      "url": "https://mustafa-yagci.github.io/"
+    },
+    { "@type": "Person", "name": "Eren Köse" },
+    { "@type": "Person", "name": "Ersin Sarı" },
+    { "@type": "Person", "name": "Erdi Şentürk" }
+  ],
+  "publisher": {
+    "@type": "CollegeOrUniversity",
+    "name": "Eskişehir Osmangazi University (ESOGÜ), Department of Electrical & Electronics Engineering",
+    "url": "https://www.ogu.edu.tr"
+  },
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "name": "BLDC Motor Driver Graduation Thesis Report (56 Pages)",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf"
+    },
+    {
+      "@type": "MediaObject",
+      "name": "BLDC Motor Driver Capstone Defense Presentation (25 Slides)",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/">Mustafa Yağcı</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#projects">Projects</a>
+        <a href="/#articles">Articles</a>
+        <a href="/#background">Background</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+        <a class="nav-pill" href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-article">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Portfolio Index</a> / <a href="/#articles">Articles &amp; Reports</a> / BLDC Thesis Report (56p PDF)
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <p class="article-eyebrow">B.Sc. Capstone Graduation Thesis Report (56 Pages) &amp; Defense Deck (25 Slides)</p>
+        <h1>Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A)</h1>
+        <div class="article-meta-bar">
+          <div>
+            <span class="meta-item-label">Lead Hardware Author</span>
+            <span class="meta-item-value"><a href="/">Mustafa Yağcı</a> (+ E. Köse, E. Sarı, E. Şentürk)</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Institution &amp; Term</span>
+            <span class="meta-item-value">ESOGÜ EEE (ABET) | June 2024</span>
+          </div>
+          <div>
+            <span class="meta-item-label">Full Report (56 Pages)</span>
+            <span class="meta-item-value"><a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf" rel="noopener">Open Thesis PDF (4.97 MB)</a></span>
+          </div>
+          <div>
+            <span class="meta-item-label">Defense Slides (25 Slides)</span>
+            <span class="meta-item-value"><a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf" rel="noopener">Open Presentation PDF (2.63 MB)</a></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <h2>Competition Track Record &amp; TEKNOFEST 2023 Awards</h2>
+        <p>The 3-phase BLDC motor driver hardware, gate drive circuits, and firmware algorithms developed in this graduation capstone thesis served as the core electric propulsion system for the <strong>Mavera Technology Team</strong> in national electric vehicle competitions:</p>
+        <ul>
+          <li><strong>3rd Place Nationwide, TEKNOFEST 2023 Acceleration Challenge (İvmeleme Yarışı 3.lüğü):</strong> The high-torque unipolar switching sequence, low-loss MOSFET bridge, and fast-response throttle mapping achieved top-3 launch acceleration across competing university engineering teams in Turkey.</li>
+          <li><strong>9th Place Nationwide, TÜBİTAK / TEKNOFEST 2023 International Efficiency Challenge Electric Vehicle (Verimlilik Yarışması 9.luğu):</strong> Conduction loss minimization (<code>R_DS(on) = 4.5 mOhm</code>), independent unipolar PWM reducing switching cycles by 50%, and low-ESR DC bus filtering delivered top-10 national energy efficiency.</li>
+        </ul>
+
+        <h2>Executive Summary (English Abstract)</h2>
+        <p>Brushless Direct Current (BLDC) motors are foundational across electric vehicle (EV) drivetrains, aerospace actuators, defense platforms, and industrial automation due to their superior torque density, extended operating lifespan, high efficiency, and minimal electromagnetic interference compared to mechanically commutated machines.</p>
+        <p>This 56-page capstone engineering thesis presents the complete end-to-end design, PSIM simulation, 2-layer printed circuit board (PCB) fabrication, embedded firmware implementation, and physical benchtop plus vehicle road validation of an industrial-grade <strong>Sensored 3-Phase BLDC Motor Driver</strong>. Operating over an <strong>84 V maximum DC bus</strong> and delivering <strong>40 A continuous phase current</strong> (peak instantaneous capability above 80 A), the controller integrates high-speed switching power electronics, bootstrap gate driving, 120-degree digital Hall-effect commutation, closed-loop soft-start trajectory control, and physical RC snubber protection.</p>
+
+        <h2>Türkçe Özet</h2>
+        <p>Bu lisans bitirme tezi kapsamında; <strong>84 V maksimum bara gerilimi</strong> ve <strong>40 A sürekli faz akımı</strong> taşıma kapasitesine sahip, endüstriyel standartlarda yerli bir <strong>3 Fazlı Hall Sensörlü BLDC Motor Sürücüsü</strong> tasarlanmış, PSIM ortamında simüle edilmiş, 2 katmanlı PCB üretimi gerçekleştirilmiş ve Eskişehir Osmangazi Üniversitesi elektrikli aracı üzerinde test edilmiştir. Sistem; <code>STM32F103</code> mikrodenetleyicisi, 120 derece Hall etkisi 6 adımlı komütasyon mantığı, MOSFET anahtarlama stresini yarıya indiren bağımsız tek kutuplu (unipolar) PWM modülasyonu, yumuşak kalkış (soft-start) algoritması ve endüktif gerilim sıçramalarını sönümleyen RC snubber filtre katmanını içermektedir.</p>
+
+        <h2>Thesis Deliverables</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Contents</th>
+                <th>Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf">BLDC_Motor_Driver_Graduation_Thesis_Report.pdf</a></td>
+                <td>Full 56-page B.Sc. Graduation Thesis Report: mathematical modeling, circuit design, loss calculations, schematics, PCB layouts, firmware architecture, standards compliance, and test results.</td>
+                <td>PDF (4.97 MB)</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf">BLDC_Motor_Driver_Graduation_Project_Presentation.pdf</a></td>
+                <td>25-slide Capstone Defense Presentation Deck: system block diagrams, power stage PCB topologies, thermal analysis, timing charts, and hardware test summaries.</td>
+                <td>PDF (2.63 MB)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Technical Specifications</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Value</th>
+                <th>Engineering Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DC Bus Voltage (V_in)</strong></td>
+                <td>24 V - 84 V DC</td>
+                <td>Nominal 72 V / Peak 84 V Li-ion battery pack compatible; 4x parallel / 2x series 470 uF low-ESR DC bus bank</td>
+              </tr>
+              <tr>
+                <td><strong>Rated Output Current</strong></td>
+                <td>40 A Phase RMS</td>
+                <td>Peak instantaneous capability &gt; 80 A; ~2.5 kW to 3.3 kW continuous power with copper Red-Cube terminals</td>
+              </tr>
+              <tr>
+                <td><strong>Switching Transistors</strong></td>
+                <td>6x IRFB4110 MOSFET</td>
+                <td><code>V_DS = 100 V</code>, <code>I_D = 180 A</code>, <code>R_DS(on) = 4.5 mOhm</code>, TO-220 package</td>
+              </tr>
+              <tr>
+                <td><strong>Gate Driver Topology</strong></td>
+                <td>IR2127 / IR2101 / IR2103</td>
+                <td>High- and low-side bootstrap gate drivers with integrated fault detection</td>
+              </tr>
+              <tr>
+                <td><strong>Microcontroller (MCU)</strong></td>
+                <td>STM32F103 (72 MHz)</td>
+                <td>ARM Cortex-M3 32-bit RISC with TIM1 advanced motor-control PWM master and TIM3 Hall capture slave</td>
+              </tr>
+              <tr>
+                <td><strong>Rotor Position Sensing</strong></td>
+                <td>3x Digital Hall Sensors</td>
+                <td>120-degree electrical spacing with <code>74HC14</code> hex inverting Schmitt-trigger noise filtering</td>
+              </tr>
+              <tr>
+                <td><strong>Modulation &amp; Carrier</strong></td>
+                <td>Independent Unipolar PWM, 16-20 kHz</td>
+                <td>Ultrasonic carrier beyond audible threshold; 50% reduction in total MOSFET switching transitions</td>
+              </tr>
+              <tr>
+                <td><strong>Stepped Power Supply</strong></td>
+                <td>24V -&gt; 15V -&gt; 5V -&gt; 3.3V</td>
+                <td><code>L7815</code> (Gate Drive), <code>L7805</code> (Hall/Schmitt logic), <code>LM1117</code> (STM32 3.3V core)</td>
+              </tr>
+              <tr>
+                <td><strong>Protection &amp; Thermal</strong></td>
+                <td>RC Snubber, Soft-Start, OCP</td>
+                <td>Drain-source RC snubbers, SysTick acceleration ramp, machined aluminum heatsink (&lt; 75 C junction at 40 A)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Engineering Standards &amp; Regulatory Compliance</h2>
+        <p>As documented in Section 3 (p. 17) of the official thesis report, hardware safety, bare-board verification, and mechanical robustness adhered to five international standards:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Standard</th>
+                <th>Scope &amp; Implementation in Driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>IEC 60950-1</strong></td>
+                <td>High-voltage electrical safety and galvanic isolation distances between the 84V DC switching bus and 3.3V/5V logic stages, verified with high-voltage multimeter insulation testing post-assembly.</td>
+              </tr>
+              <tr>
+                <td><strong>IPC-9252</strong></td>
+                <td>Stage-by-stage electrical verification protocols: bare-board unpopulated continuity and isolation testing, pre-soldering component checks, sub-circuit testing, and powered full-system qualification.</td>
+              </tr>
+              <tr>
+                <td><strong>IPC-6012</strong></td>
+                <td>Rigid PCB qualification and performance benchmarks ensuring mechanical and thermal reliability under automotive vibration and continuous load cycling.</td>
+              </tr>
+              <tr>
+                <td><strong>IEC 60309</strong></td>
+                <td>Dimensional interchangeability and mechanical durability for 120-degree Hall sensor connector pins and high-current battery supply terminals.</td>
+              </tr>
+              <tr>
+                <td><strong>TS EN 61029-1</strong></td>
+                <td>Operational safety compliance for transportable and vehicle-mounted motor-driven electric equipment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Key Engineering Contributions</h2>
+        <h3>1. Analytical Power Loss &amp; Thermal Dissipation Modeling</h3>
+        <ul>
+          <li><strong>Conduction Losses:</strong> Modeled using instantaneous drain current and temperature-compensated on-resistance, <code>P_cond = I_rms^2 * R_DS(on)</code>.</li>
+          <li><strong>Switching Losses:</strong> Modeled across turn-on (<code>t_on</code>) and turn-off (<code>t_off</code>) intervals as a function of carrier frequency and bus voltage, <code>P_sw = 0.5 * V_bus * I_load * (t_on + t_off) * f_sw</code>.</li>
+          <li><strong>Thermal Validation:</strong> A custom-machined aluminum heatsink clamped to the TO-220 MOSFET tabs with mica insulators and thermal compound kept junction temperatures below <code>75 C</code> under 40 A continuous loads.</li>
+        </ul>
+
+        <h3>2. High-Frequency RC Snubber Protection</h3>
+        <p>Inductive energy stored in parasitic PCB trace inductances creates voltage spikes above <code>120 V</code> and MHz ringing during MOSFET turn-off. Placing RC snubber networks directly across Drain-Source pins damps ringing into safe margins and eliminates spurious gate re-triggering caused by Miller capacitance (<code>C_gd</code>) <code>dv/dt</code> coupling.</p>
+
+        <h3>3. STM32F103 Master/Slave Firmware Architecture</h3>
+        <ul>
+          <li><strong>Dual-Timer Hardware Synchronization:</strong> <code>TIM1</code> operates as the Master timer synthesizing 16 kHz unipolar PWM with programmable dead-time, while <code>TIM3</code> runs as a Slave timer capturing Hall sensor edge transitions for deterministic 6-step commutation.</li>
+          <li><strong>Independent Unipolar Modulation:</strong> Switches only one leg per 60-degree electrical sector while holding the complementary transistor continuously on, cutting switching losses by 50%.</li>
+          <li><strong>SysTick Soft-Start Ramp:</strong> Caps initial throttle transients to eliminate destructive startup inrush currents and mechanical drivetrain shudder.</li>
+        </ul>
+
+        <h2>Experimental Verification &amp; Demonstration Videos</h2>
+        <p>Full-bridge inverter operation, bootstrap charging, and trapezoidal commutation were simulated in <strong>PSIM</strong> prior to PCB fabrication; benchtop oscilloscope (DSO) measurements matched simulated loaded phase waveforms within <code>&lt; 5%</code> divergence. On the Eskişehir Osmangazi University Electric Vehicle chassis, the driver operated reliably up to <strong>604 RPM</strong> under full-throttle launch and deceleration.</p>
+        <ul>
+          <li><a href="https://youtu.be/07GMv5ZJ4MY?si=-g5qJBtcIR0HUyQt" rel="noopener">Video 1: BLDC Motor Driver Benchtop Testing &amp; Commutation</a></li>
+          <li><a href="https://youtu.be/fH3wRFS8RlU?si=qvSBYx4WfXYujNPT" rel="noopener">Video 2: 3-Phase PWM Oscilloscope Waveform Probing</a></li>
+          <li><a href="https://youtu.be/xsq8dP8Q2FM?si=7b5MLmUhr1_sDSkU" rel="noopener">Video 3: High-Speed Loaded Motor Spin Test</a></li>
+          <li><a href="https://youtube.com/shorts/MVkpzZSHaQs?si=yKTzCfBzfq_a0wc2" rel="noopener">Shorts 1: Soft-Start Acceleration Profile &amp; Motor Spinning</a></li>
+          <li><a href="https://youtube.com/shorts/Nuks4e5Taco?si=nV33u2TtYmU9hOj-" rel="noopener">Shorts 2: Hall Effect Sensor Real-Time Commutation Edge Check</a></li>
+          <li><a href="https://youtube.com/shorts/BMbomiNMHnY?si=csutMzv3415T5ybg" rel="noopener">Shorts 3: Electric Vehicle In-Chassis Motor Drive Validation</a></li>
+        </ul>
+
+        <h2>Authors &amp; Supervisory Committee</h2>
+        <p>Conducted at the Department of Electrical &amp; Electronics Engineering, <strong>Eskişehir Osmangazi University (ESOGÜ)</strong>, defended in June 2024 under the supervision of <strong>Assist. Prof. Dr. Gökhan Dındış</strong> (Project Advisor) and <strong>Assoc. Prof. Dr. Atabak Najafi</strong> (Committee Member). Project team: <strong>Mustafa Yağcı</strong>, <strong>Eren Köse</strong>, <strong>Ersin Sarı</strong>, and <strong>Erdi Şentürk</strong>.</p>
+        <p><em>Full repository directory:</em> <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/tree/main/lisans/Bitirme_Tezi">github.com/Mustafa-Yagci/engineering-academic-portfolio/tree/main/lisans/Bitirme_Tezi</a></p>
+      </div>
+    </article>
+
+    <nav class="series-nav" aria-label="More technical articles">
+      <h2>Other Open-Access Technical Articles</h2>
+      <ol>
+        <li><a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Part 1: Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></li>
+        <li><a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Part 2: ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></li>
+        <li><a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Part 3: Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</a></li>
+        <li><a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Part 4: Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</a></li>
+      </ol>
+      <p style="margin:0.85rem 0 0;font-size:0.86rem;color:var(--ink-muted);">
+        Machine-readable knowledge base for all publications and repositories: <a href="/llms-full.txt">/llms-full.txt</a>.
+      </p>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Mustafa Yağcı. Open-access engineering thesis summary and PDF archive.</span>
+      <div class="footer-links">
+        <a href="/">Portfolio Index</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+        <a href="https://github.com/Mustafa-Yagci">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

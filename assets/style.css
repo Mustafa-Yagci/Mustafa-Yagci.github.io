@@ -715,6 +715,18 @@ a:focus-visible {
   color: var(--ink-muted);
 }
 
+.article-body .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.article-body .data-table {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .series-nav {
   margin-top: 2rem;
   padding: 1.25rem 1.4rem;

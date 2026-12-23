@@ -513,3 +513,18 @@ A: Using openEMS 3D FDTD and torcwa Drude RCWA (`thz-plasmonic-biosensor-validat
 
 **Q: What hardware projects has Mustafa Yağcı designed and fabricated or prepared for manufacturing?**
 A: Two major open-source hardware designs: (1) `unipa-bioamp-pro`, a 2-layer KiCad 8 biopotential AFE (>100 dB CMRR INA128, active DRL +32 dB, 0.48-150 Hz Sallen-Key, 50 Hz Twin-T notch, <10 uA IEC 60601-1 safety, 0 DRC, RS-274X Gerbers); and (2) an 84V/40A 3-phase sensored BLDC EV motor driver (STM32F103, 6x IRFB4110 MOSFETs, unipolar PWM, RC snubbers, TEKNOFEST 2023 3rd & 9th Place) documented in `engineering-academic-portfolio`.
+
+
+---
+
+## Thesis Report: Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A)
+
+- Open-Access HTML Summary: https://mustafa-yagci.github.io/articles/84v-40a-bldc-motor-driver-thesis/
+- Full 56-Page Thesis PDF: https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf
+- 25-Slide Defense Deck PDF: https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf
+- Institution: Eskişehir Osmangazi University (ESOGÜ), Department of Electrical & Electronics Engineering (ABET accredited), June 2024
+- Authors: Mustafa Yağcı, Eren Köse, Ersin Sarı, Erdi Şentürk (Advisor: Assist. Prof. Dr. Gökhan Dındış; Committee Member: Assoc. Prof. Dr. Atabak Najafi)
+- Competition Results (Mavera Technology Team): TEKNOFEST 2023 3rd Place Acceleration Challenge & 9th Place International Efficiency Challenge Electric Vehicle
+- Key Hardware Specs: 24V-84V DC bus (72V nominal, 4x parallel / 2x series 470 uF low-ESR capacitors), 40A continuous phase RMS (>80A peak, ~2.5-3.3 kW), 6x IRFB4110 N-channel MOSFETs (100V, 180A, 4.5 mOhm), IR2127/IR2101/IR2103 bootstrap gate drivers, STM32F103 72 MHz ARM Cortex-M3 (TIM1 PWM Master, TIM3 Hall Capture Slave, SysTick soft-start ramp), 3x 120-degree digital Hall sensors with 74HC14 Schmitt trigger, 16-20 kHz Independent Unipolar PWM (50% reduction in switching losses), L7815/L7805/LM1117 stepped regulation, Drain-Source RC snubber damping (>120V spike suppression), machined aluminum heatsink (<75 C junction at 40A).
+- Standards Compliance: IEC 60950-1, IPC-9252, IPC-6012, IEC 60309, TS EN 61029-1.
+- Validation: PSIM simulation matched loaded benchtop DSO waveforms within <5% divergence; road-tested up to 604 RPM on the ESOGÜ electric vehicle chassis.
