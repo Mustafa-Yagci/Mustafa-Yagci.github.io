@@ -25,6 +25,7 @@
 Full index: [Mustafa-Yagci/medium-notes](https://github.com/Mustafa-Yagci/medium-notes)
 
 ### Wireless Communications & Physical Layer
+- [How Do Dozens of Devices Share the Same Air Without Colliding? (From FDMA to 5G OFDM)](https://medium.com/@mrmustafayagci/how-do-dozens-of-devices-share-the-same-air-without-colliding-from-fdma-to-5g-ofdm-3c8b7b58eb76) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/wireless-communications-and-physical-layer)): Orthogonal wireless multiple access from FDMA, TDMA, and CDMA Walsh codes to ZigBee DSSS, Bluetooth 1,600 hops/s FHSS, and Wi-Fi 6/7 & 5G NR OFDM/OFDMA.
 - [Why Can't Internet Speeds Be Infinite?](https://medium.com/@mrmustafayagci/why-cant-internet-speeds-be-infinite-23f68782cc37) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/wireless-communications-and-physical-layer)): Shannon-Hartley channel capacity, real 50 GHz DWDM (332.9 Gbps) and 4 THz C-Band (~80 Tbps dual-pol) fiber numbers, Kerr nonlinearity limits, and the dB-vs-linear trap.
 
 ### ECG-Free Cardiac Sensing & Wearable Signal Processing
