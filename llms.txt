@@ -1,6 +1,6 @@
 # Mustafa Yağcı
 
-> Electronic & Systems Engineer (M.Sc. Student in Electronic Engineering at Università degli Studi di Palermo, Italy; B.Sc. Graduate from Eskişehir Osmangazi University, Turkey; TEKNOFEST 2023 3rd & 9th Place). Research and open-source engineering spanning ECG-free biomedical DSP (SCG/GCG mechanocardiography), Terahertz plasmonic biosensors (openEMS 3D FDTD and torcwa RCWA), passive Wi-Fi CSI/RSSI RF sensing, precision biopotential analog front-ends (KiCad 8), and power electronics.
+> Electronic & Systems Engineer (M.Sc. Student in Electronic Engineering at Università degli Studi di Palermo, Italy; B.Sc. Graduate from Eskişehir Osmangazi University, Turkey; TEKNOFEST 2023 3rd & 9th Place). Here I share the projects, studies, and engineering notes I learn from, build, and keep improving.
 
 ## Flagship Research Repositories
 
