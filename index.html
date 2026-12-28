@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=20261228">
+  <link rel="stylesheet" href="/assets/style.css?v=20261228b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -265,7 +265,10 @@
       <div class="hero-contact-strip" aria-label="Contact and profiles">
         <span class="hero-contact-label">Contact &amp; Profiles</span>
         <div class="hero-contact-links">
-          <a class="contact-pill" href="mailto:mrmustafayagci@gmail.com">mrmustafayagci@gmail.com</a>
+          <div class="contact-email-pill">
+            <span class="contact-email-text">mrmustafayagci@gmail.com</span>
+            <button type="button" class="copy-email-btn" onclick="navigator.clipboard.writeText('mrmustafayagci@gmail.com').then(function(){var b=this;b.textContent='Copied!';setTimeout(function(){b.textContent='Copy';},1500);}.bind(this))" aria-label="Copy email address">Copy</button>
+          </div>
           <a class="contact-pill" href="https://github.com/Mustafa-Yagci" rel="noopener">GitHub (@Mustafa-Yagci)</a>
           <a class="contact-pill" href="https://medium.com/@mrmustafayagci" rel="noopener">Medium</a>
           <a class="contact-pill" href="https://linkedin.com/in/-mustafa-yagci" rel="noopener">LinkedIn</a>
