@@ -262,7 +262,8 @@
 
       <div class="hero-links">
         <a class="btn btn-primary" href="#projects">Browse Research Projects</a>
-        <a class="btn" href="#articles">Read 4-Part SCG Series</a>
+        <a class="btn" href="#articles">Papers &amp; Thesis</a>
+        <a class="btn" href="#medium">Medium Notes</a>
         <a class="btn" href="https://github.com/Mustafa-Yagci">GitHub (@Mustafa-Yagci)</a>
         <a class="btn" href="https://medium.com/@mrmustafayagci">Medium</a>
         <a class="btn" href="https://linkedin.com/in/-mustafa-yagci">LinkedIn</a>
@@ -500,26 +501,77 @@
     <section class="section-block" id="articles" aria-labelledby="articles-heading">
       <div class="section-header">
         <h2 id="articles-heading">Technical Articles &amp; Thesis Reports</h2>
-        <span class="section-note">Grouped by Medium Lists (<a href="https://github.com/Mustafa-Yagci/medium-articles" rel="noopener">medium-articles index</a>) &amp; B.Sc. Capstone Thesis</span>
+        <span class="section-note">IEEE-format PDF papers &amp; 56-page B.Sc. Capstone Thesis</span>
+      </div>
+
+      <div class="article-list">
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Technical Paper (6p IEEE PDF)</span>
+            <span>Dec 2026</span>
+            <span>Repo: ecg-free-scg-heartbeat-tracking</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf" rel="noopener">ECG-Free SCG Heartbeat Tracking, HRV Agreement &amp; Walking Noise SQI</a></h3>
+          <p>6-page IEEE-format PDF paper detailing the CEBSDB annotation audit, 5-stage classical DSP + Viterbi DP detector (2.27 ms median RR error, 99.17% F1, r=0.998 across 60 records and 9,305 RR pairs), duration-matched 60 s HRV agreement, and 5-check SQI v3 walking abstention gate.</p>
+          <div class="article-links">
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf" rel="noopener">IEEE Paper (PDF)</a>
+            <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking" rel="noopener">GitHub Repository</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">Technical Paper (8p IEEE PDF)</span>
+            <span>Dec 2026</span>
+            <span>Repo: scg-vhd-bias-and-safety-audit</span>
+          </div>
+          <h3><a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf" rel="noopener">Zero-Leakage Diagnostic Boundary Audit for ECG-Free SCG+GCG</a></h3>
+          <p>8-page IEEE-format PDF paper auditing 4 cohorts (225 unique subjects, 307 recordings): VHD-100 preprocessing/hardware defects, 0.992 hospital confound, four-regime leakage staircase, external SCG-RHC validation, 142.2 bpm exercise stress test, and 16-target diagnostic boundary.</p>
+          <div class="article-links">
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf" rel="noopener">IEEE Paper (PDF)</a>
+            <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit" rel="noopener">GitHub Repository</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-card-meta">
+            <span class="article-part">B.Sc. Capstone Thesis (56p PDF)</span>
+            <span>Defended June 2024 (ESOGÜ EEE)</span>
+            <span>Repo: engineering-academic-portfolio</span>
+          </div>
+          <h3><a href="/articles/84v-40a-bldc-motor-driver-thesis/">Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A)</a></h3>
+          <p>56-page graduation thesis report and 25-slide defense deck detailing an 84V/40A sensored 3-phase BLDC EV motor controller: STM32F103 dual-timer unipolar PWM (50% reduced switching losses), 6x IRFB4110 MOSFET bridge (4.5 mOhm), RC snubber ringing suppression, IEC 60950-1 / IPC-9252 / IPC-6012 compliance, and TEKNOFEST 2023 3rd &amp; 9th Place vehicle validation.</p>
+          <div class="article-links">
+            <a href="/articles/84v-40a-bldc-motor-driver-thesis/">Read Open-Access HTML</a>
+            <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf" rel="noopener">BLDC Thesis Report (56p PDF)</a>
+            <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf" rel="noopener">Defense Presentation (25 Slides)</a>
+            <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/tree/main/lisans/Bitirme_Tezi">GitHub Directory</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="medium" aria-labelledby="medium-heading">
+      <div class="section-header">
+        <h2 id="medium-heading">Medium Notes &amp; Topic Lists</h2>
+        <span class="section-note">Published notes grouped by Medium Lists · <a href="https://github.com/Mustafa-Yagci/medium-notes" rel="noopener">medium-notes repo</a></span>
       </div>
 
       <div class="article-group">
         <h3 class="article-group-heading">
           Wireless Communications &amp; Physical Layer
-          <span>1 published article on Medium</span>
+          <span>1 published note</span>
         </h3>
         <div class="article-list">
           <article class="article-card">
             <div class="article-card-meta">
-              <span class="article-part">Medium List: Wireless Communications</span>
+              <span class="article-part">Medium Note</span>
               <span>Published 2026-12-28</span>
-              <span>Repo: medium-articles</span>
+              <span>List: Wireless Communications</span>
             </div>
             <h3><a href="https://medium.com/@mrmustafayagci/why-cant-internet-speeds-be-infinite-23f68782cc37" rel="noopener">Why Can't Internet Speeds Be Infinite?</a></h3>
-            <p>How many terabits can a single strand of glass fiber actually carry? Translating Shannon-Hartley into plain intuition with real 50 GHz DWDM (332.9 Gbps) and 4 THz C-Band (~80 Tbps dual-pol) numbers, Kerr nonlinearity limits, and the classic dB-vs-linear trap.</p>
+            <p>How many terabits can a single strand of glass fiber actually carry? Shannon-Hartley intuition with real 50 GHz DWDM (332.9 Gbps) and 4 THz C-Band (~80 Tbps dual-pol) numbers, Kerr nonlinearity limits, and the classic dB-vs-linear trap.</p>
             <div class="article-links">
               <a href="https://medium.com/@mrmustafayagci/why-cant-internet-speeds-be-infinite-23f68782cc37" rel="noopener">Read on Medium</a>
-              <a href="https://github.com/Mustafa-Yagci/medium-articles/tree/main/wireless-communications-and-physical-layer" rel="noopener">GitHub List Index</a>
+              <a href="https://github.com/Mustafa-Yagci/medium-notes/tree/main/wireless-communications-and-physical-layer" rel="noopener">GitHub List Folder</a>
             </div>
           </article>
         </div>
@@ -528,91 +580,63 @@
       <div class="article-group">
         <h3 class="article-group-heading">
           ECG-Free Cardiac Sensing &amp; Wearable Signal Processing
-          <span>4 published articles on Medium &amp; Open-Access HTML</span>
+          <span>4 published notes</span>
         </h3>
         <div class="article-list">
           <article class="article-card">
             <div class="article-card-meta">
-              <span class="article-part">Part 1 of 4</span>
+              <span class="article-part">Medium Note · 1/4</span>
               <span>Published 2026-12-21</span>
-              <span>Repo: ecg-free-scg-heartbeat-tracking</span>
+              <span>List: ECG-Free Cardiac Sensing</span>
             </div>
-            <h3><a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></h3>
-            <p>Part 1 of 4: Uncovering a 286-441 ms reference annotation offset in CEBSDB, building a 5-stage classical DSP pipeline in Python, and applying parabolic sub-sample refinement plus Viterbi dynamic programming to cut median RR error from 30.62 ms to 2.27 ms (99.17% F1) across all 60 recordings.</p>
+            <h3><a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226" rel="noopener">Can a Chest Accelerometer Track Every Heartbeat Without ECG?</a></h3>
+            <p>Fixing a 286-441 ms reference annotation offset in CEBSDB, building a 5-stage classical DSP pipeline in Python, and using Viterbi dynamic programming to cut median RR error from 30.62 ms to 2.27 ms (99.17% F1) across 60 recordings.</p>
             <div class="article-links">
-              <a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Read Open-Access HTML</a>
-              <a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226" rel="noopener">Original on Medium</a>
-              <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">GitHub Repository</a>
-              <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf">IEEE Paper (PDF)</a>
+              <a href="https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226" rel="noopener">Read on Medium</a>
+              <a href="/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/">Open-Access HTML Mirror</a>
+              <a href="https://github.com/Mustafa-Yagci/medium-notes/tree/main/ecg-free-cardiac-sensing-and-wearables" rel="noopener">GitHub List Folder</a>
             </div>
           </article>
           <article class="article-card">
             <div class="article-card-meta">
-              <span class="article-part">Part 2 of 4</span>
+              <span class="article-part">Medium Note · 2/4</span>
               <span>Published 2026-12-21</span>
-              <span>Repo: ecg-free-scg-heartbeat-tracking</span>
+              <span>List: ECG-Free Cardiac Sensing</span>
             </div>
-            <h3><a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></h3>
-            <p>Part 2 of 4: Pooled Bland-Altman audit across 9,305 heartbeats (-0.03 ms bias, 95% LoA [-15.1, +15.0] ms), strictly duration-matched 60 s HRV agreement (SDNN r=0.984, RMSSD r=0.929, LF/HF r=0.970), and a 5-check Signal Quality Index (SQI v3) cutting 0 dB walking error from 26.9 ms to 2.9 ms.</p>
+            <h3><a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca" rel="noopener">ECG-Free HRV and Walking Noise: Teaching a Wearable When to Abstain</a></h3>
+            <p>Pooled Bland-Altman audit across 9,305 heartbeats, duration-matched 60 s HRV agreement (SDNN r=0.984, RMSSD r=0.929, LF/HF r=0.970), and a 5-check Signal Quality Index (SQI v3) cutting 0 dB walking error from 26.9 ms to 2.9 ms.</p>
             <div class="article-links">
-              <a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Read Open-Access HTML</a>
-              <a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca" rel="noopener">Original on Medium</a>
-              <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking">GitHub Repository</a>
-              <a href="https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf">IEEE Paper (PDF)</a>
+              <a href="https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca" rel="noopener">Read on Medium</a>
+              <a href="/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/">Open-Access HTML Mirror</a>
+              <a href="https://github.com/Mustafa-Yagci/medium-notes/tree/main/ecg-free-cardiac-sensing-and-wearables" rel="noopener">GitHub List Folder</a>
             </div>
           </article>
           <article class="article-card">
             <div class="article-card-meta">
-              <span class="article-part">Part 3 of 4</span>
+              <span class="article-part">Medium Note · 3/4</span>
               <span>Published 2026-12-21</span>
-              <span>Repo: scg-vhd-bias-and-safety-audit</span>
+              <span>List: ECG-Free Cardiac Sensing</span>
             </div>
-            <h3><a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</a></h3>
-            <p>Part 3 of 4: Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening (0.961 AUC) from inflated valvular scores.</p>
+            <h3><a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d" rel="noopener">Why 99% Heart-Disease ML Scores Collapse Under Zero-Leakage Auditing</a></h3>
+            <p>Auditing raw VHD-100 MATLAB files to expose 38 sign-inverted records, a 2.1x RMS amplitude jump on 512 Hz sensors, a 0.992 hospital confounding AUC, and a four-regime leakage staircase separating genuine arrhythmia screening from inflated scores.</p>
             <div class="article-links">
-              <a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Read Open-Access HTML</a>
-              <a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d" rel="noopener">Original on Medium</a>
-              <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">GitHub Repository</a>
-              <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">IEEE Paper (PDF)</a>
+              <a href="https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d" rel="noopener">Read on Medium</a>
+              <a href="/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/">Open-Access HTML Mirror</a>
+              <a href="https://github.com/Mustafa-Yagci/medium-notes/tree/main/ecg-free-cardiac-sensing-and-wearables" rel="noopener">GitHub List Folder</a>
             </div>
           </article>
           <article class="article-card">
             <div class="article-card-meta">
-              <span class="article-part">Part 4 of 4</span>
+              <span class="article-part">Medium Note · 4/4</span>
               <span>Published 2026-12-21</span>
-              <span>Repo: scg-vhd-bias-and-safety-audit</span>
+              <span>List: ECG-Free Cardiac Sensing</span>
             </div>
-            <h3><a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</a></h3>
-            <p>Part 4 of 4: Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.</p>
+            <h3><a href="https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32" rel="noopener">Which Heart Diseases Can a Chest Accelerometer Really Detect Without ECG?</a></h3>
+            <p>Zero-shot external validation on SCG-RHC heart-failure catheterization (arrhythmia AUC 0.770), 142.2 bpm exercise tachycardia stress tests (0.0% FPR), the 16-target diagnostic boundary across 4 cohorts (225 subjects, 307 recordings), and a 4-step engineering roadmap.</p>
             <div class="article-links">
-              <a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Read Open-Access HTML</a>
-              <a href="https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32" rel="noopener">Original on Medium</a>
-              <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit">GitHub Repository</a>
-              <a href="https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf">IEEE Paper (PDF)</a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="article-group">
-        <h3 class="article-group-heading">
-          Academic Thesis Reports
-          <span>B.Sc. Capstone Thesis (56p PDF)</span>
-        </h3>
-        <div class="article-list">
-          <article class="article-card">
-            <div class="article-card-meta">
-              <span class="article-part">B.Sc. Capstone Thesis (56p PDF)</span>
-              <span>Defended June 2024 (ESOGÜ EEE)</span>
-              <span>Repo: engineering-academic-portfolio</span>
-            </div>
-            <h3><a href="/articles/84v-40a-bldc-motor-driver-thesis/">Design and Implementation of a High-Power 3-Phase BLDC Motor Driver (84V / 40A)</a></h3>
-            <p>56-page graduation thesis report and 25-slide defense deck detailing an 84V/40A sensored 3-phase BLDC EV motor controller: STM32F103 dual-timer unipolar PWM (50% reduced switching losses), 6x IRFB4110 MOSFET bridge (4.5 mOhm), RC snubber ringing suppression, IEC 60950-1 / IPC-9252 / IPC-6012 compliance, and TEKNOFEST 2023 3rd &amp; 9th Place vehicle validation.</p>
-            <div class="article-links">
-              <a href="/articles/84v-40a-bldc-motor-driver-thesis/">Read Open-Access HTML</a>
-              <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Thesis_Report.pdf" rel="noopener">BLDC Thesis Report (56p PDF)</a>
-              <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/blob/main/lisans/Bitirme_Tezi/BLDC_Motor_Driver_Graduation_Project_Presentation.pdf" rel="noopener">Defense Presentation (25 Slides)</a>
-              <a href="https://github.com/Mustafa-Yagci/engineering-academic-portfolio/tree/main/lisans/Bitirme_Tezi">GitHub Directory</a>
+              <a href="https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32" rel="noopener">Read on Medium</a>
+              <a href="/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/">Open-Access HTML Mirror</a>
+              <a href="https://github.com/Mustafa-Yagci/medium-notes/tree/main/ecg-free-cardiac-sensing-and-wearables" rel="noopener">GitHub List Folder</a>
             </div>
           </article>
         </div>
