@@ -31,7 +31,7 @@ Last Updated: 2026-12-22
 ### 2.1 scg-vhd-bias-and-safety-audit
 - **Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
 - **Portfolio Anchor:** https://mustafa-yagci.github.io/#scg-vhd-bias-and-safety-audit
-- **IEEE 8-Page Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+- **IEEE 8-Page Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/blob/main/paper/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
 - **Problem:** Published ML papers claim 95%-99% accuracy for detecting aortic stenosis and valvular heart disease from chest accelerometers alone. This project audits whether those scores come from true cardiac mechanics or from data leakage (splitting beats from the same patient across train/test) and multi-hospital hardware/age confounding.
 - **Method:** Zero-leakage, 100% ECG-free evaluation across 4 independent open-access cohorts totaling 225 unique subjects and 307 recordings: CEBSDB (20 healthy, 60 rest/music + 20 walking), VHD-100 (100 valvular patients from CP and UP hospitals with axis/fs audit and full 6-axis SCG+GCG kinocardiography), SCG-RHC (73 heart-failure patients, 83 upper-chest invasive right-heart catheterization recordings), and SensSmartTech (32 healthy volunteers at rest and during 142.2 bpm post-exercise sinus tachycardia). Applies 4-regime leakage staircase (Beat-Level, Pooled Patient-Level, Deconfounded, Single-Hospital CP-only), strictly in-fold Youden-J threshold calibration, and 5-check SQI v3 gating.
 - **Verified Metrics:**
@@ -45,7 +45,7 @@ Last Updated: 2026-12-22
 ### 2.2 ecg-free-scg-heartbeat-tracking
 - **Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
 - **Portfolio Anchor:** https://mustafa-yagci.github.io/#ecg-free-scg-heartbeat-tracking
-- **IEEE 6-Page Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+- **IEEE 6-Page Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/blob/main/paper/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
 - **Problem:** Adhesive ECG hydrogels irritate skin over multi-day monitoring, while chest SCG produces multi-peak damped oscillations (S1 and S2 bursts) that cause naive peak detectors to double-count or ping-pong between S1 and S2.
 - **Method:** Pure classical Python/SciPy pipeline with zero neural networks and zero ECG at inference: (1) audit and bypass 286-441 ms CEBSDB `.atr` offset on `b002`-`b020` using raw Lead-I ECG solely as external evaluation ruler; (2) 4th-order zero-phase 5-45 Hz Butterworth bandpass; (3) 120 ms smoothed Hilbert analytic energy envelope; (4) automated 300 ms subject-specific NCC template from cleanest 60% of cycles; (5) Step 4: 3-point parabolic sub-sample peak refinement + Viterbi dynamic programming for globally rhythm-consistent beat chains; (6) 5-check Multi-Cue SQI v3 abstention gate for 10 s noisy windows.
 - **Verified Metrics:**
@@ -59,7 +59,7 @@ Last Updated: 2026-12-22
 ### 2.3 thz-plasmonic-biosensor-validation
 - **Repository:** https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation
 - **Portfolio Anchor:** https://mustafa-yagci.github.io/#thz-plasmonic-biosensor
-- **IEEE 4-Page Paper PDF:** https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation/releases/download/v1.0.0/Full_Wave_Validation__Substrate_Optimization__and_Fabrication_Assessment_of_THz_Plasmonic_V_Fork_Biosensors.pdf
+- **IEEE 4-Page Paper PDF:** https://github.com/Mustafa-Yagci/thz-plasmonic-biosensor-validation/blob/main/docs/Full_Wave_Validation__Substrate_Optimization__and_Fabrication_Assessment_of_THz_Plasmonic_V_Fork_Biosensors.pdf
 - **Problem:** Biomolecules (1-2 nm) such as sialic acid (~1.6 THz), glutamic acid (~2.8 THz), and cholesterol (~4.0 THz) are ~100,000x smaller than a 1.5 THz wavelength (~200 um). Plasmonic nanogap V-fork antennas concentrate THz fields, but require independent full-wave verification, realistic cleanroom/biofilm modeling, and solver-artifact checks.
 - **Method:** Independent 3D FDTD (`openEMS v0.37.0`) and Drude RCWA (`torcwa`) validation of the SIE 2025 Multi-Hole V-Fork (5 fingers + 3 micro-holes/arm, 60 nm gap, 65.66 x 50.88 um unit cell on 3 um Si + 50 nm Au), controlled single-variable substrate ablation (Silicon vs Fused Quartz), cleanroom fabrication modeling (5 nm Cr adhesion, 30 kV EBL corner rounding r=30 nm, 200 nm thin biofilm, 500 um Quartz Fabry-Perot echoes), exploratory 44 x 44 um C-Folded Quartz evaluation, and automated 3 x 3 mm (4,624-element) PoliFAB EBL GDSII generation via `gdstk`.
 - **Verified Metrics:**
@@ -105,7 +105,7 @@ Last Updated: 2026-12-22
 - **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/can-a-chest-accelerometer-track-every-heartbeat-without-ecg/
 - **Original Medium URL:** https://medium.com/@mrmustafayagci/can-a-chest-accelerometer-track-every-heartbeat-without-ecg-f9e9723ab226
 - **Source Code Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
-- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/blob/main/paper/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
 
 *[Figure: Progressive reduction in beat-timing error across all 60 CEBSDB recordings from a naive unfiltered detector (30.62 ms) down to sub-sample parabolic refinement + Viterbi dynamic programming (2.27 ms).]*
 
@@ -205,7 +205,7 @@ In **Part 2**, I’ll share the pooled Bland-Altman audit across all 9,305 beats
 - **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain/
 - **Original Medium URL:** https://medium.com/@mrmustafayagci/ecg-free-hrv-and-walking-noise-teaching-a-wearable-when-to-abstain-6371f1f367ca
 - **Source Code Repository:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
-- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/releases/download/v1.0.0/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking/blob/main/paper/ECG_Free_SCG_Heartbeat_Tracking_IEEE.pdf
 
 Part 2 of 4: Auditing 9,305 heartbeats with Bland-Altman analysis, fixing HRV duration bias, and building a 5-check Signal Quality Index (SQI v3) that cuts 0 dB walking error from 26.9 ms down to 2.9 ms.
 
@@ -317,7 +317,7 @@ https://github.com/Mustafa-Yagci/ecg-free-scg-heartbeat-tracking
 - **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing/
 - **Original Medium URL:** https://medium.com/@mrmustafayagci/why-99-heart-disease-ml-scores-collapse-under-zero-leakage-auditing-066b740d434d
 - **Source Code Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
-- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/blob/main/paper/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
 
 Part 3 of 4: Uncovering 3 hidden MATLAB bugs in VHD-100, a 2.1x hardware amplitude jump, and the four-regime audit that separates real cardiac mechanics from data leakage.
 
@@ -409,7 +409,7 @@ https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
 - **Open-Access HTML Mirror:** https://mustafa-yagci.github.io/articles/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg/
 - **Original Medium URL:** https://medium.com/@mrmustafayagci/which-heart-diseases-can-a-chest-accelerometer-really-detect-without-ecg-f3c9ed752a32
 - **Source Code Repository:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit
-- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/releases/download/v1.0.0/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
+- **Companion IEEE Paper PDF:** https://github.com/Mustafa-Yagci/scg-vhd-bias-and-safety-audit/blob/main/paper/ECG_Free_SCG_GCG_Diagnostic_Boundary_IEEE.pdf
 
 Part 4 of 4 (Series Finale): External heart-failure catheterization validation, 142 bpm exercise tachycardia stress tests, the definitive 16-target diagnostic boundary across 225 subjects, and a 4-step engineering roadmap.
 
