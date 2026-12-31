@@ -24,6 +24,9 @@
 
 Full index: [Mustafa-Yagci/medium-notes](https://github.com/Mustafa-Yagci/medium-notes)
 
+### Embedded Systems, Silicon & Microcontrollers
+- [What Is Actually Inside a Microchip? From Silicon Transistors to SRAM, DRAM, and Flash](https://medium.com/@mrmustafayagci/what-is-actually-inside-a-microchip-a-friendly-guide-to-ics-socs-alus-and-memory-types-34f18dc8a469) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/embedded-systems-silicon-and-microcontrollers)): ICs, SoCs, and ALUs on one silicon die, 6T SRAM vs. leaky 1T1C DRAM, EEPROM endurance, NOR/NAND Flash, and real Arduino Uno / ESP32 / Raspberry Pi 5 memory layouts.
+
 ### Wireless Communications & Physical Layer
 - [Why Does a Radio Signal Die Over Distance? From the Optical Horizon to Fading Margin](https://medium.com/@mrmustafayagci/why-does-a-radio-signal-die-over-distance-from-the-optical-horizon-to-fading-margin-c986c9e80ffb) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/wireless-communications-and-physical-layer)): Earth curvature and K = 4/3 radio horizon (+15.5%), Friis 1/d² free-space path loss, Two-Ray 1/d⁴ ground reflection, Okumura-Hata urban loss, and Rayleigh / Log-Normal fading margins.
 - [How Do Dozens of Devices Share the Same Air Without Colliding? (From FDMA to 5G OFDM)](https://medium.com/@mrmustafayagci/how-do-dozens-of-devices-share-the-same-air-without-colliding-from-fdma-to-5g-ofdm-3c8b7b58eb76) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/wireless-communications-and-physical-layer)): Orthogonal wireless multiple access from FDMA, TDMA, and CDMA Walsh codes to ZigBee DSSS, Bluetooth 1,600 hops/s FHSS, and Wi-Fi 6/7 & 5G NR OFDM/OFDMA.
