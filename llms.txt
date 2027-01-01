@@ -25,6 +25,7 @@
 Full index: [Mustafa-Yagci/medium-notes](https://github.com/Mustafa-Yagci/medium-notes)
 
 ### Embedded Systems, Silicon & Microcontrollers
+- [The Real World Is Analog, Your Chip Is Digital: How ADC, DAC, UART, SPI, and I2C Bridge the Gap](https://medium.com/@mrmustafayagci/the-real-world-is-analog-your-chip-is-digital-how-adc-dac-uart-spi-and-i2c-bridge-the-gap-776d5c4930cb) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/embedded-systems-silicon-and-microcontrollers)): ADC sampling and quantization (Arduino 10-bit vs. ESP32 12-bit), Nyquist aliasing, DAC vs. PWM, UART/SPI/I2C protocols, and Race-to-Sleep energy efficiency.
 - [What Is Actually Inside a Microchip? From Silicon Transistors to SRAM, DRAM, and Flash](https://medium.com/@mrmustafayagci/what-is-actually-inside-a-microchip-a-friendly-guide-to-ics-socs-alus-and-memory-types-34f18dc8a469) ([GitHub List Folder](https://github.com/Mustafa-Yagci/medium-notes/tree/main/embedded-systems-silicon-and-microcontrollers)): ICs, SoCs, and ALUs on one silicon die, 6T SRAM vs. leaky 1T1C DRAM, EEPROM endurance, NOR/NAND Flash, and real Arduino Uno / ESP32 / Raspberry Pi 5 memory layouts.
 
 ### Wireless Communications & Physical Layer
